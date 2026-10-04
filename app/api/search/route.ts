@@ -4,7 +4,7 @@ export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const query = searchParams.get('q');
-    const provider = searchParams.get('provider') || 'mapbox';
+    const provider = searchParams.get('provider') || 'google';
 
     if (!query || !query.trim()) {
       return NextResponse.json({ error: 'Search query parameter "q" is required' }, { status: 400 });
@@ -16,30 +16,53 @@ export async function GET(request: Request) {
         return NextResponse.json({ error: 'GOOGLE_MAPS_API_KEY is not configured in .env' }, { status: 400 });
       }
 
-      const googleUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(query)}&components=country:EG&key=${key}`;
-      const response = await fetch(googleUrl);
+      const region = searchParams.get('region') || 'eg';
+      const lat = searchParams.get('lat');
+      const lng = searchParams.get('lng');
+
+      const requestBody: any = {
+        textQuery: query,
+        regionCode: region.toUpperCase(),
+      };
+
+      if (lat && lng) {
+        requestBody.locationBias = {
+          circle: {
+            center: {
+              latitude: parseFloat(lat),
+              longitude: parseFloat(lng),
+            },
+            radius: 50000.0,
+          },
+        };
+      }
+
+      const response = await fetch('https://places.googleapis.com/v1/places:searchText', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Goog-Api-Key': key,
+          'X-Goog-FieldMask': 'places.displayName,places.formattedAddress,places.location',
+        },
+        body: JSON.stringify(requestBody),
+      });
+
       const data = await response.json();
 
       if (!response.ok) {
-        return NextResponse.json({ error: 'Failed to contact Google Geocoding API' }, { status: response.status });
+        return NextResponse.json({ error: data.error?.message || 'Failed to contact Google Places API (New)' }, { status: response.status });
       }
 
-      if (data.status === 'ZERO_RESULTS') {
-        return NextResponse.json({ results: [] });
-      }
-
-      if (data.status !== 'OK') {
-        return NextResponse.json({ error: data.error_message || `Google API error: ${data.status}` }, { status: 400 });
-      }
-
-      const results = (data.results || []).map((item: any) => ({
-        name: item.formatted_address,
-        lat: item.geometry.location.lat,
-        lng: item.geometry.location.lng,
-        provider: 'google'
+      const results = (data.places || []).map((item: any) => ({
+        display_name: item.displayName?.text 
+          ? `${item.displayName.text}, ${item.formattedAddress}` 
+          : item.formattedAddress,
+        lat: item.location?.latitude?.toString() || '0',
+        lon: item.location?.longitude?.toString() || '0',
+        _source: 'google'
       }));
 
-      return NextResponse.json({ results });
+      return NextResponse.json(results);
 
     } else if (provider === 'mapbox') {
       const token = process.env.MAPBOX_ACCESS_TOKEN;
