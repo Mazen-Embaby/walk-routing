@@ -81,6 +81,69 @@ npx prisma db push --accept-data-loss
 ```
 Alternatively, to execute the tracked migrations natively on production, you would run `npx prisma migrate deploy`.
 
+## Interactive API Documentation (OpenAPI 3.0 & Swagger UI)
+
+The Next.js backend serves an interactive OpenAPI 3.0.3 playground built with Swagger UI:
+
+- **Interactive Playground (Swagger UI):** [`http://localhost:3000/api-docs`](http://localhost:3000/api-docs)
+- **Raw OpenAPI 3.0 Specification (JSON):** [`http://localhost:3000/api/doc`](http://localhost:3000/api/doc)
+
+All 51 regional transit endpoints across the United Kingdom, Switzerland, Poland, the United Arab Emirates, Oman, Malaysia, and Indonesia are documented with full query parameter specifications, request/response models, and "Try it out" runners.
+
+---
+
+## Testing Real-Time Transit Feeds (GTFS-RT)
+
+### United Kingdom (BODS & TfL - London)
+
+To test the live Department for Transport (BODS) and Transport for London (TfL) feeds, you can query vehicles and arrival predictions directly via `curl`:
+
+#### 1. Fetch Real-Time Vehicle Positions
+Retrieve live bus GPS telemetry (latitude, longitude, speed, bearing, trip ID, and license plate):
+
+```bash
+# Fetch all active vehicles or filter by routeId
+curl -X 'GET' \
+  'http://localhost:3000/api/transit/gb/london/vehicles?routeId=9393044' \
+  -H 'accept: */*'
+```
+
+Supported query filters for `/vehicles`:
+- `routeId` (string) — Filter vehicles operating a specific GTFS route ID (e.g., `9393044`).
+- `vehicleId` (string) — Filter by specific vehicle reference number or license plate.
+- `tripId` (string) — Filter by specific GTFS trip ID.
+- `directionId` (`0` or `1`) — Filter by travel direction (outbound/inbound).
+
+#### 2. Fetch Real-Time Arrival ETAs & Delays
+Retrieve live stop-level arrival predictions, trip updates, and headway schedule delays:
+
+```bash
+curl -X 'GET' \
+  'http://localhost:3000/api/transit/gb/london/eta?routeId=9393044' \
+  -H 'accept: */*'
+```
+
+Supported query filters for `/eta`:
+- `routeId` (string) — Filter arrival predictions by route ID.
+- `stopId` (string) — Filter arrival times for a specific transit stop.
+- `tripId` (string) — Filter updates for a specific active trip.
+- `directionId` (`0` or `1`) — Direction indicator.
+
+#### 3. Other United Kingdom Regional Endpoints
+Dedicated static endpoints are available for all 11 UK transit regions:
+- **East Anglia:** `/api/transit/gb/east-anglia/vehicles` & `/api/transit/gb/east-anglia/eta`
+- **East Midlands:** `/api/transit/gb/east-midlands/vehicles` & `/api/transit/gb/east-midlands/eta`
+- **North East:** `/api/transit/gb/north-east/vehicles` & `/api/transit/gb/north-east/eta`
+- **North West:** `/api/transit/gb/north-west/vehicles` & `/api/transit/gb/north-west/eta`
+- **Scotland:** `/api/transit/gb/scotland/vehicles` & `/api/transit/gb/scotland/eta`
+- **South East:** `/api/transit/gb/south-east/vehicles` & `/api/transit/gb/south-east/eta`
+- **South West:** `/api/transit/gb/south-west/vehicles` & `/api/transit/gb/south-west/eta`
+- **Wales:** `/api/transit/gb/wales/vehicles` & `/api/transit/gb/wales/eta`
+- **West Midlands:** `/api/transit/gb/west-midlands/vehicles` & `/api/transit/gb/west-midlands/eta`
+- **Yorkshire:** `/api/transit/gb/yorkshire/vehicles` & `/api/transit/gb/yorkshire/eta`
+
+---
+
 ## GTFS-RT Caching Architecture (The 30/32 Rule)
 
 To prevent rate-limiting from external feed providers (like Swiftly) and to optimize client-side battery life, this backend enforces a strict **30/32 second caching rule** for all real-time feeds:

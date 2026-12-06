@@ -9,19 +9,23 @@ export async function GET(request: Request) {
 
   const country = regionsConfig.countries.find((r: any) => r.code === 'AE');
   const region = country?.regions.find((c: any) => c.id === 'AE_Dubai') as any;
-  const feedUrl = region?.dataSources?.gtfsRtTripUpdates;
+  const feed = region?.dataSources?.feeds?.[0];
+  const feedUrl = feed?.gtfsRtTripUpdates;
 
   if (!feedUrl || feedUrl === '') {
-    return NextResponse.json({ error: `No GTFS-RT Trip Updates feed found for region Dubai` }, { status: 404 });
+    return NextResponse.json({ error: `No GTFS-RT Trip Updates feed found for region AE_Dubai` }, { status: 404 });
   }
 
   try {
-    const headers: HeadersInit = {};
-    if (process.env.SWIFTLY_API_KEY_DUBAI) {
-      headers['Authorization'] = process.env.SWIFTLY_API_KEY_DUBAI;
-    }
-
-    const data = await fetchGtfsRtEtas(feedUrl, routeId, stopId, headers);
+    const data = await fetchGtfsRtEtas(
+      feedUrl,
+      routeId,
+      stopId,
+      undefined,
+      undefined,
+      undefined,
+      feed,
+    );
     
     return NextResponse.json(data, {
       status: 200,
@@ -30,7 +34,7 @@ export async function GET(request: Request) {
       },
     });
   } catch (error) {
-    console.error('Error fetching Dubai ETAs:', error);
+    console.error('Error fetching AE_Dubai ETAs:', error);
     return NextResponse.json({ error: String(error) }, { status: 500 });
   }
 }

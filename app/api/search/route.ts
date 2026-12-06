@@ -70,7 +70,8 @@ export async function GET(request: Request) {
         return NextResponse.json({ error: 'MAPBOX_ACCESS_TOKEN is not configured in .env' }, { status: 400 });
       }
 
-      const mapboxUrl = `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(query)}.json?access_token=${token}&country=EG&limit=5`;
+      const countryCode = (searchParams.get('region') || 'eg').toUpperCase();
+      const mapboxUrl = `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(query)}.json?access_token=${token}&country=${countryCode}&limit=5`;
       const response = await fetch(mapboxUrl);
       const data = await response.json();
 

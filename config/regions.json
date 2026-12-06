@@ -44,30 +44,50 @@
               {
                 "id": "EG_Cairo_Metro",
                 "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://data.transportforcairo.com/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
                 "gtfsDirName": "Metro",
-                "addVirtualStops": true
+                "addVirtualStops": false
               },
               {
                 "id": "EG_Cairo_Monorail",
                 "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://data.transportforcairo.com/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
                 "gtfsDirName": "Monorail",
-                "addVirtualStops": true
+                "addVirtualStops": false
               },
               {
                 "id": "EG_Cairo_LRT",
                 "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://data.transportforcairo.com/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
                 "gtfsDirName": "LRT",
-                "addVirtualStops": true
+                "addVirtualStops": false
               },
               {
                 "id": "EG_Cairo_BRT",
                 "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://data.transportforcairo.com/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
                 "gtfsDirName": "BRT",
                 "addVirtualStops": true
               },
               {
                 "id": "EG_Cairo_Bus",
                 "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://data.transportforcairo.com/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
                 "gtfsDirName": "Bus",
                 "addVirtualStops": true
               }
@@ -75,7 +95,76 @@
           },
           "supportedRideProviders": [
             "uber",
-            "careem"
+            "careem",
+            "indrive",
+            "didi"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Cairo Metro / CTA Smart Pass",
+            "officialPortalUrl": "https://cairometro.gov.eg",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "eg_cairo_metro_wallet",
+              "nameEn": "Cairo Metro Cash Wallet Card",
+              "nameAr": "بطاقة المحفظة النقدية لمترو القاهرة",
+              "tier": "standard",
+              "issuer": "Cairo Metro / NAT",
+              "currency": "EGP",
+              "cardFee": 80.0,
+              "defaultTapFare": 10.0,
+              "dailyCap": 50.0,
+              "primaryColorHex": "0xFF1B5E20",
+              "secondaryColorHex": "0xFF2E7D32",
+              "nfcProtocol": "ISO 14443-A (MIFARE Classic / Plus)",
+              "benefitsEn": "Reloadable stored-value smart card for Metro Lines 1, 2, 3 & LRT gates",
+              "benefitsAr": "بطاقة ذكية قابلة لإعادة الشحن لخطوط المترو ١ و٢ و٣ والقطار الكهربائي",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "eg_cairo_metro_subscription",
+              "nameEn": "Cairo Metro Quarterly Pass Card",
+              "nameAr": "بطاقة اشتراك مترو القاهرة",
+              "tier": "subscription",
+              "issuer": "Cairo Metro / NAT",
+              "currency": "EGP",
+              "cardFee": 50.0,
+              "defaultTapFare": 6.0,
+              "dailyCap": 25.0,
+              "primaryColorHex": "0xFF0D47A1",
+              "secondaryColorHex": "0xFF1976D2",
+              "nfcProtocol": "ISO 14443-A (MIFARE DESFire)",
+              "benefitsEn": "Discounted zone-based commuter & student subscription smart card",
+              "benefitsAr": "بطاقة اشتراك مخفضة للجمهور والطلاب حسب المناطق",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "eg_cairo_brt_cta",
+              "nameEn": "Cairo BRT & CTA Prepaid Card",
+              "nameAr": "بطاقة الأتوبيس الترددي والنقل العام",
+              "tier": "standard",
+              "issuer": "CTA / Cairo BRT",
+              "currency": "EGP",
+              "cardFee": 50.0,
+              "defaultTapFare": 15.0,
+              "dailyCap": 60.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00796B",
+              "nfcProtocol": "ISO 14443-4 (Smart Card)",
+              "benefitsEn": "Contactless tap card for Ring Road BRT & AC CTA buses (Microbuses use Cash Onboard)",
+              "benefitsAr": "بطاقة ذكية للأتوبيس الترددي وأتوبيسات هيئة النقل العام المكيفة",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         },
         {
@@ -116,6 +205,10 @@
               {
                 "id": "EG_Alexandria",
                 "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://data.transportforcairo.com/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
                 "gtfsDirName": "",
                 "addVirtualStops": true
               }
@@ -123,7 +216,40 @@
           },
           "supportedRideProviders": [
             "uber",
-            "careem"
+            "careem",
+            "indrive",
+            "didi"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "APTA Alexandria Transit",
+            "officialPortalUrl": "https://alexandria.gov.eg",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "eg_alex_apta_smart",
+              "nameEn": "Alexandria Tram & Bus Smart Card",
+              "nameAr": "بطاقة ترام وأتوبيسات الإسكندرية الذكية",
+              "tier": "standard",
+              "issuer": "APTA Alexandria",
+              "currency": "EGP",
+              "cardFee": 50.0,
+              "defaultTapFare": 10.0,
+              "dailyCap": 40.0,
+              "primaryColorHex": "0xFF01579B",
+              "secondaryColorHex": "0xFF0288D1",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Prepaid contactless card for Alexandria Ramleh Tram & AC city buses",
+              "benefitsAr": "بطاقة ذكية مسبقة الدفع لترام الرمل وأتوبيسات الإسكندرية",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         },
         {
@@ -144,20 +270,64 @@
             "latitudeSouth": 22.0,
             "latitudeNorth": 32.0
           },
+          "attribution": [
+            {
+              "providerName": "Egyptian National Railways",
+              "descriptionEn": "Official national rail schedule and route data for Egypt.",
+              "descriptionAr": "بيانات جدول ومسارات السكك الحديدية الرسمية لمصر.",
+              "url": "https://enr.gov.eg/"
+            }
+          ],
           "dataSources": {
             "osmUrl": "https://download.geofabrik.de/africa/egypt-latest.osm.pbf",
             "feeds": [
               {
                 "id": "EG_Train",
                 "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://enr.gov.eg/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
                 "gtfsDirName": "",
-                "addVirtualStops": true
+                "addVirtualStops": false
               }
             ]
           },
           "supportedRideProviders": [
             "uber",
-            "careem"
+            "careem",
+            "indrive"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "agency_portal",
+              "nfc_card",
+              "mobile_qr"
+            ],
+            "officialAppName": "ENR Official Booking Portal",
+            "officialPortalUrl": "https://obs.enr.gov.eg",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "eg_enr_smart_card",
+              "nameEn": "ENR National Rail Smart Card",
+              "nameAr": "البطاقة الذكية لسكك حديد مصر",
+              "tier": "standard",
+              "issuer": "Egyptian National Railways (ENR)",
+              "currency": "EGP",
+              "cardFee": 60.0,
+              "defaultTapFare": 45.0,
+              "dailyCap": 150.0,
+              "primaryColorHex": "0xFF1A237E",
+              "secondaryColorHex": "0xFF3949AB",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Contactless gate access & intercity seat reservation via obs.enr.gov.eg",
+              "benefitsAr": "عبور البوابات الإلكترونية وحجز القطارات عبر موقع سكك حديد مصر الرسمي",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -200,18 +370,108 @@
               {
                 "id": "AE_Dubai",
                 "pipelineType": "download",
+                "apiKeyVar": "GOSWIFT_RTA_DUBAI_API_KEY",
+                "authType": "header",
+                "authHeader": "Authorization",
                 "staticGtfs": "https://data.dubai/en/l/464468",
                 "sourceUrl": "https://data.dubai/en/l/464468",
-                "gtfsRtTripUpdates": "",
-                "gtfsRtVehiclePositions": "",
+                "gtfsRtTripUpdates": "https://api.goswift.ly/real-time/rta-dubai/gtfs-rt-trip-updates",
+                "gtfsRtVehiclePositions": "https://api.goswift.ly/real-time/rta-dubai/gtfs-rt-vehicle-positions",
                 "gtfsDirName": ""
               }
             ]
           },
+          "isSupportRT": true,
           "supportedRideProviders": [
-            "uber",
             "careem",
+            "uber",
             "yango"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "nol Pay / RTA Dubai",
+            "officialPortalUrl": "https://www.rta.ae",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ae_dubai_nol_silver",
+              "nameEn": "Nol Silver Card",
+              "nameAr": "بطاقة نول الفضية",
+              "tier": "silver",
+              "issuer": "RTA Dubai",
+              "currency": "AED",
+              "cardFee": 25.0,
+              "defaultTapFare": 5.0,
+              "dailyCap": 14.0,
+              "primaryColorHex": "0xFF455A64",
+              "secondaryColorHex": "0xFF90A4AE",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire EV2)",
+              "benefitsEn": "Standard e-purse for Regular cabins on Dubai Metro, Tram, Buses & Marine (includes AED 19 credit)",
+              "benefitsAr": "محفظة إلكترونية للدرجة العادية في مترو وترام وحافلات دبي (تشمل ١٩ درهم رصيد)",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "ae_dubai_nol_gold",
+              "nameEn": "Nol Gold Card",
+              "nameAr": "بطاقة نول الذهبية",
+              "tier": "gold",
+              "issuer": "RTA Dubai",
+              "currency": "AED",
+              "cardFee": 25.0,
+              "defaultTapFare": 10.0,
+              "dailyCap": 28.0,
+              "primaryColorHex": "0xFF8D6E00",
+              "secondaryColorHex": "0xFFD4AF37",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire EV2)",
+              "benefitsEn": "VIP Gold Class cabin access on Dubai Metro & Tram at 2x regular tariff (includes AED 19 credit)",
+              "benefitsAr": "دخول مقصورة الدرجة الذهبية في مترو وترام دبي بتعرفة مضاعفة",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "ae_dubai_nol_blue",
+              "nameEn": "Nol Blue Card (Personalized)",
+              "nameAr": "بطاقة نول الزرقاء (الشخصية)",
+              "tier": "concession",
+              "issuer": "RTA Dubai",
+              "currency": "AED",
+              "cardFee": 70.0,
+              "defaultTapFare": 2.5,
+              "dailyCap": 7.0,
+              "primaryColorHex": "0xFF0D47A1",
+              "secondaryColorHex": "0xFF1E88E5",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire EV2)",
+              "benefitsEn": "Personalized smart card with balance protection & 50% Student/Senior concession fares",
+              "benefitsAr": "بطاقة شخصية بحماية للرصيد وخصم ٥٠٪ للطلاب وكبار المواطنين",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "ae_dubai_nol_red",
+              "nameEn": "Nol Red Ticket",
+              "nameAr": "تذكرة نول الحمراء",
+              "tier": "ticket",
+              "issuer": "RTA Dubai",
+              "currency": "AED",
+              "cardFee": 2.0,
+              "defaultTapFare": 6.0,
+              "dailyCap": 20.0,
+              "primaryColorHex": "0xFFB71C1C",
+              "secondaryColorHex": "0xFFE53935",
+              "nfcProtocol": "ISO 14443-A (MIFARE Ultralight)",
+              "benefitsEn": "Rechargeable paper NFC ticket for visitors (up to 10 single trips or 5 Daily Passes)",
+              "benefitsAr": "تذكرة ورقية ذكية قابلة لإعادة الشحن حتى ١٠ رحلات أو ٥ تذاكر يومية",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         },
         {
@@ -256,9 +516,58 @@
           },
           "isSupportRT": true,
           "supportedRideProviders": [
-            "uber",
+            "yango",
             "careem",
-            "yango"
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "agency_portal"
+            ],
+            "officialAppName": "Darbi / Abu Dhabi Mobility (ITC)",
+            "officialPortalUrl": "https://darbi.itc.gov.ae",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ae_abudhabi_hafilat_anon",
+              "nameEn": "Hafilat Anonymous Smart Card",
+              "nameAr": "بطاقة حافلات الذكية",
+              "tier": "standard",
+              "issuer": "Abu Dhabi Mobility (ITC)",
+              "currency": "AED",
+              "cardFee": 10.0,
+              "defaultTapFare": 2.0,
+              "dailyCap": 10.0,
+              "primaryColorHex": "0xFF006064",
+              "secondaryColorHex": "0xFF0097A7",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "T-Purse stored value card for Abu Dhabi city & regional buses (AED 2 base + 5 fils/km)",
+              "benefitsAr": "بطاقة حافلات للدفع الإلكتروني في حافلات أبوظبي وضواحيها",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "ae_abudhabi_hafilat_personal",
+              "nameEn": "Hafilat Personalized Pass Card",
+              "nameAr": "بطاقة حافلات الشخصية",
+              "tier": "concession",
+              "issuer": "Abu Dhabi Mobility (ITC)",
+              "currency": "AED",
+              "cardFee": 10.0,
+              "defaultTapFare": 2.0,
+              "dailyCap": 8.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF26A69A",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Supports Weekly (AED 30) & Monthly (AED 95) passes plus Senior/Student concessions",
+              "benefitsAr": "تدعم الاشتراكات الأسبوعية والشهرية وتخفيضات الطلاب وكبار السن",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         },
         {
@@ -299,9 +608,57 @@
             ]
           },
           "supportedRideProviders": [
-            "uber",
+            "yango",
             "careem",
-            "yango"
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "cash_onboard"
+            ],
+            "officialAppName": "SRTA Sharjah",
+            "officialPortalUrl": "https://www.srta.gov.ae",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ae_sharjah_sayer_blue",
+              "nameEn": "Sayer Blue Stored-Value Card",
+              "nameAr": "بطاقة ساير الزرقاء",
+              "tier": "standard",
+              "issuer": "Sharjah RTA (Mowasalat)",
+              "currency": "AED",
+              "cardFee": 5.0,
+              "defaultTapFare": 6.0,
+              "dailyCap": 24.0,
+              "primaryColorHex": "0xFF01579B",
+              "secondaryColorHex": "0xFF039BE5",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "25% discount on Sharjah bus fares (AED 6 tap fare vs AED 8 cash onboard)",
+              "benefitsAr": "خصم ٢٥٪ على تعرفة حافلات الشارقة (٦ دراهم بالبطاقة بدلاً من ٨ نقداً)",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "ae_sharjah_sayer_gray",
+              "nameEn": "Sayer Gray 30-Day Subscription Card",
+              "nameAr": "بطاقة ساير الرمادية للاشتراك الشهري",
+              "tier": "subscription",
+              "issuer": "Sharjah RTA (Mowasalat)",
+              "currency": "AED",
+              "cardFee": 225.0,
+              "defaultTapFare": 0.0,
+              "dailyCap": 0.0,
+              "primaryColorHex": "0xFF424242",
+              "secondaryColorHex": "0xFF757575",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Unlimited Sharjah city bus rides for 30 days (AED 225 flat pass)",
+              "benefitsAr": "رحلات غير محدودة في حافلات مدينة الشارقة لمدة ٣٠ يوماً",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         },
         {
@@ -342,9 +699,39 @@
             ]
           },
           "supportedRideProviders": [
-            "uber",
+            "yango",
             "careem",
-            "yango"
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "cash_onboard"
+            ],
+            "officialAppName": "Ajman Transport (Masaar)",
+            "officialPortalUrl": "https://ta.gov.ae",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ae_ajman_masaar",
+              "nameEn": "Masaar Smart Card",
+              "nameAr": "بطاقة مسار الذكية",
+              "tier": "standard",
+              "issuer": "Ajman Public Transport Authority",
+              "currency": "AED",
+              "cardFee": 25.0,
+              "defaultTapFare": 3.0,
+              "dailyCap": 15.0,
+              "primaryColorHex": "0xFF283593",
+              "secondaryColorHex": "0xFF5C6BC0",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Discounted contactless fare on Ajman domestic & intercity bus lines",
+              "benefitsAr": "تعرفة مخفضة لحافلات عجمان الداخلية والخارجية",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         },
         {
@@ -377,9 +764,95 @@
             ]
           },
           "supportedRideProviders": [
-            "uber",
             "careem",
+            "uber",
             "yango"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "nol Pay / RTA Dubai",
+            "officialPortalUrl": "https://www.rta.ae",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ae_dubai_nol_silver",
+              "nameEn": "Nol Silver Card",
+              "nameAr": "بطاقة نول الفضية",
+              "tier": "silver",
+              "issuer": "RTA Dubai",
+              "currency": "AED",
+              "cardFee": 25.0,
+              "defaultTapFare": 5.0,
+              "dailyCap": 14.0,
+              "primaryColorHex": "0xFF455A64",
+              "secondaryColorHex": "0xFF90A4AE",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire EV2)",
+              "benefitsEn": "Standard e-purse for Regular cabins on Dubai Metro, Tram, Buses & Marine (includes AED 19 credit)",
+              "benefitsAr": "محفظة إلكترونية للدرجة العادية في مترو وترام وحافلات دبي (تشمل ١٩ درهم رصيد)",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "ae_dubai_nol_gold",
+              "nameEn": "Nol Gold Card",
+              "nameAr": "بطاقة نول الذهبية",
+              "tier": "gold",
+              "issuer": "RTA Dubai",
+              "currency": "AED",
+              "cardFee": 25.0,
+              "defaultTapFare": 10.0,
+              "dailyCap": 28.0,
+              "primaryColorHex": "0xFF8D6E00",
+              "secondaryColorHex": "0xFFD4AF37",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire EV2)",
+              "benefitsEn": "VIP Gold Class cabin access on Dubai Metro & Tram at 2x regular tariff (includes AED 19 credit)",
+              "benefitsAr": "دخول مقصورة الدرجة الذهبية في مترو وترام دبي بتعرفة مضاعفة",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "ae_dubai_nol_blue",
+              "nameEn": "Nol Blue Card (Personalized)",
+              "nameAr": "بطاقة نول الزرقاء (الشخصية)",
+              "tier": "concession",
+              "issuer": "RTA Dubai",
+              "currency": "AED",
+              "cardFee": 70.0,
+              "defaultTapFare": 2.5,
+              "dailyCap": 7.0,
+              "primaryColorHex": "0xFF0D47A1",
+              "secondaryColorHex": "0xFF1E88E5",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire EV2)",
+              "benefitsEn": "Personalized smart card with balance protection & 50% Student/Senior concession fares",
+              "benefitsAr": "بطاقة شخصية بحماية للرصيد وخصم ٥٠٪ للطلاب وكبار المواطنين",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "ae_dubai_nol_red",
+              "nameEn": "Nol Red Ticket",
+              "nameAr": "تذكرة نول الحمراء",
+              "tier": "ticket",
+              "issuer": "RTA Dubai",
+              "currency": "AED",
+              "cardFee": 2.0,
+              "defaultTapFare": 6.0,
+              "dailyCap": 20.0,
+              "primaryColorHex": "0xFFB71C1C",
+              "secondaryColorHex": "0xFFE53935",
+              "nfcProtocol": "ISO 14443-A (MIFARE Ultralight)",
+              "benefitsEn": "Rechargeable paper NFC ticket for visitors (up to 10 single trips or 5 Daily Passes)",
+              "benefitsAr": "تذكرة ورقية ذكية قابلة لإعادة الشحن حتى ١٠ رحلات أو ٥ تذاكر يومية",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -428,7 +901,40 @@
             ]
           },
           "supportedRideProviders": [
-            "uber"
+            "bolt",
+            "safeboda",
+            "indrive"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Kampala Transit",
+            "officialPortalUrl": "https://digitaltransport4africa.org/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ug_kampala_smart_card",
+              "nameEn": "Kampala Transit Smart Card",
+              "nameAr": "بطاقة نقل كامبالا",
+              "tier": "standard",
+              "issuer": "Digital Transport for Africa",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for Kampala",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في كامبالا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -466,7 +972,7 @@
             }
           ],
           "dataSources": {
-            "osmUrl": "",
+            "osmUrl": "https://download.geofabrik.de/africa/nigeria-latest.osm.pbf",
             "feeds": [
               {
                 "id": "NG_Lagos",
@@ -478,7 +984,40 @@
             ]
           },
           "supportedRideProviders": [
-            "uber"
+            "bolt",
+            "uber",
+            "indrive"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Lagos Transit",
+            "officialPortalUrl": "https://lagoswaterways.com/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ng_lagos_smart_card",
+              "nameEn": "Lagos Transit Smart Card",
+              "nameAr": "بطاقة نقل لاغوس",
+              "tier": "standard",
+              "issuer": "Lagos State Waterways Authority",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for Lagos",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في لاغوس",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -516,7 +1055,7 @@
             }
           ],
           "dataSources": {
-            "osmUrl": "",
+            "osmUrl": "https://download.geofabrik.de/africa/kenya-latest.osm.pbf",
             "feeds": [
               {
                 "id": "KE_Nairobi",
@@ -528,7 +1067,40 @@
             ]
           },
           "supportedRideProviders": [
-            "uber"
+            "uber",
+            "bolt",
+            "indrive"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Nairobi Transit",
+            "officialPortalUrl": "https://digitaltransport4africa.org/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ke_nairobi_smart_card",
+              "nameEn": "Nairobi Transit Smart Card",
+              "nameAr": "بطاقة نقل نيروبي",
+              "tier": "standard",
+              "issuer": "University of Nairobi / DT4A",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for Nairobi",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في نيروبي",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -552,10 +1124,10 @@
           "isDefaultSelected": false,
           "icon": "directions_bus_rounded",
           "bounds": {
-            "longitudeWest": -6.95,
-            "longitudeEast": -6.8,
-            "latitudeSouth": 33.9,
-            "latitudeNorth": 34.1
+            "longitudeWest": -5.55,
+            "longitudeEast": -5.25,
+            "latitudeSouth": 35.48,
+            "latitudeNorth": 35.85
           },
           "attribution": [
             {
@@ -578,8 +1150,40 @@
             ]
           },
           "supportedRideProviders": [
-            "uber",
-            "careem"
+            "indrive",
+            "careem",
+            "yango"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Tetouan Transit",
+            "officialPortalUrl": "https://busmaps.com/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ma_tetouan_smart_card",
+              "nameEn": "Tetouan Transit Smart Card",
+              "nameAr": "بطاقة نقل تطوان",
+              "tier": "standard",
+              "issuer": "Vitalis Transport",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for Tetouan",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في تطوان",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         },
         {
@@ -621,8 +1225,41 @@
             ]
           },
           "supportedRideProviders": [
-            "uber",
-            "careem"
+            "indrive",
+            "careem",
+            "yango",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Train Transit",
+            "officialPortalUrl": "https://www.oncf.ma/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ma_train_smart_card",
+              "nameEn": "Train Transit Smart Card",
+              "nameAr": "بطاقة نقل قطار",
+              "tier": "standard",
+              "issuer": "ONCF",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for Train",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في قطار",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -672,7 +1309,40 @@
             ]
           },
           "supportedRideProviders": [
-            "uber"
+            "uber",
+            "bolt",
+            "indrive"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Gqeberha Transit",
+            "officialPortalUrl": "https://algoabus.co.za/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "za_gqeberha_smart_card",
+              "nameEn": "Gqeberha Transit Smart Card",
+              "nameAr": "بطاقة نقل جيكيبها",
+              "tier": "standard",
+              "issuer": "Algoa Bus",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for Gqeberha",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في جيكيبها",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -722,7 +1392,39 @@
             ]
           },
           "supportedRideProviders": [
-            "uber"
+            "bolt",
+            "indrive"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Tunis Transit",
+            "officialPortalUrl": "https://www.transtu.tn/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "tn_tunis_smart_card",
+              "nameEn": "Tunis Transit Smart Card",
+              "nameAr": "بطاقة نقل تونس",
+              "tier": "standard",
+              "issuer": "SRT / TRANSTU",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for Tunis",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في تونس",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -772,7 +1474,40 @@
             ]
           },
           "supportedRideProviders": [
-            "uber"
+            "yango",
+            "bolt",
+            "indrive"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Lusaka Transit",
+            "officialPortalUrl": "https://digitaltransport4africa.org/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "zm_lusaka_smart_card",
+              "nameEn": "Lusaka Transit Smart Card",
+              "nameAr": "بطاقة نقل لوساكا",
+              "tier": "standard",
+              "issuer": "Digital Transport for Africa",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for Lusaka",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في لوساكا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -790,7 +1525,7 @@
           "subtitleEn": "MRT, LRT, Buses, Microbuses (~{} MB)",
           "subtitleAr": "مترو الأنفاق، ترام، أتوبيسات، ميكروباصات (~ {} ميجابايت)",
           "countryCode": "ID",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "gtfsDbPath": "assets/db/ID/id_jabodetabek_gtfs.db",
           "estimatedSizeMb": 80,
           "isDefaultSelected": false,
@@ -802,23 +1537,134 @@
             "latitudeNorth": -6.1
           },
           "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/asia/indonesia/java-latest.osm.pbf",
             "feeds": [
               {
                 "id": "ID_Jakarta",
                 "pipelineType": "download",
+                "apiKeyVar": "MOTIS_STATIC_API_KEY",
+                "authType": "header",
+                "authHeader": "x-api-key",
                 "staticGtfs": "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
-                "osmUrl": "https://download.geofabrik.de/asia/indonesia-latest.osm.pbf"
+                "gtfsRtTripUpdates": "http://motis-gateway:3001/realtime/ID/Jakarta/gtfs-rt/trip-updates.pb",
+                "gtfsRtVehiclePositions": "http://motis-gateway:3001/realtime/ID/Jakarta/gtfs-rt/vehicle-positions.pb"
               },
               {
                 "id": "ID_Bogor",
                 "pipelineType": "download",
-                "staticGtfs": "https://blues3.transitpdf.com/files/uran/improved-gtfs-sariksma-bogor/c7b13be5a049f479.zip",
-                "osmUrl": "https://download.geofabrik.de/asia/indonesia-latest.osm.pbf"
+                "staticGtfs": "http://michielbdejong.com/angkots-gtfs.zip",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": ""
               }
             ]
           },
+          "isSupportRT": true,
           "supportedRideProviders": [
+            "gojek",
             "grab"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "TJ: Transjakarta (TIJE) & JakLingko",
+            "officialPortalUrl": "https://jaklingkoindonesia.co.id",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": true
+          },
+          "transitCards": [
+            {
+              "code": "id_jakarta_jaklingko",
+              "nameEn": "JakLingko Integrated Card",
+              "nameAr": "بطاقة جاك لينغكو المتكاملة",
+              "tier": "standard",
+              "issuer": "PT JakLingko Indonesia",
+              "currency": "IDR",
+              "cardFee": 30000.0,
+              "defaultTapFare": 3500.0,
+              "dailyCap": 10000.0,
+              "primaryColorHex": "0xFF0D47A1",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Rp 10,000 max 3-hour multi-modal cap across TransJakarta, MRT & LRT + Rp 0 Mikrotrans",
+              "benefitsAr": "حد أقصى ١٠٬٠٠٠ روبية للتنقل المتكامل خلال ٣ ساعات ومجاناً للميكروترانس",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            },
+            {
+              "code": "id_jakarta_kai_kmt",
+              "nameEn": "KMT (Kartu Multi Trip — KAI Commuter)",
+              "nameAr": "بطاقة KMT لقطارات جاكرتا الضواحي",
+              "tier": "standard",
+              "issuer": "KAI Commuter",
+              "currency": "IDR",
+              "cardFee": 40000.0,
+              "defaultTapFare": 3000.0,
+              "dailyCap": 15000.0,
+              "primaryColorHex": "0xFFB71C1C",
+              "secondaryColorHex": "0xFFF57C00",
+              "nfcProtocol": "FeliCa (ISO 18092 / Sony FeliCa)",
+              "benefitsEn": "Fastest gate tap response on KRL Commuter Line, MRT Jakarta, LRT & TransJakarta",
+              "benefitsAr": "بطاقة قطارات الضواحي KRL ومترو جاكرتا وحافلات ترانس جاكرتا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            },
+            {
+              "code": "id_jakarta_bca_flazz",
+              "nameEn": "BCA Flazz (Gen 2 NFC)",
+              "nameAr": "بطاقة BCA Flazz الذكية",
+              "tier": "bank_prepaid",
+              "issuer": "Bank Central Asia (BCA)",
+              "currency": "IDR",
+              "cardFee": 25000.0,
+              "defaultTapFare": 3500.0,
+              "dailyCap": 14000.0,
+              "primaryColorHex": "0xFF003399",
+              "secondaryColorHex": "0xFF1976D2",
+              "nfcProtocol": "ISO 14443-4 (DESFire / NFC Top-Up)",
+              "benefitsEn": "Accepted on all TransJakarta, KRL, MRT, LRT & Toll gates; instant NFC top-up via BCA mobile",
+              "benefitsAr": "مقبولة في جميع وسائل النقل في جاكرتا مع شحن فوري عبر الهاتف",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            },
+            {
+              "code": "id_jakarta_mandiri_emoney",
+              "nameEn": "Mandiri e-Money Card",
+              "nameAr": "بطاقة مونديري e-Money",
+              "tier": "bank_prepaid",
+              "issuer": "Bank Mandiri",
+              "currency": "IDR",
+              "cardFee": 25000.0,
+              "defaultTapFare": 3500.0,
+              "dailyCap": 14000.0,
+              "primaryColorHex": "0xFF002966",
+              "secondaryColorHex": "0xFFFFB300",
+              "nfcProtocol": "ISO 14443-A (MIFARE / NFC Top-Up)",
+              "benefitsEn": "Universal Jabodetabek transit & toll card; top up via Livin' by Mandiri NFC",
+              "benefitsAr": "بطاقة الدفع الإلكتروني الشاملة للنقل في جاكرتا الكبرى",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            },
+            {
+              "code": "id_jakarta_bni_tapcash",
+              "nameEn": "BNI TapCash Card",
+              "nameAr": "بطاقة BNI TapCash",
+              "tier": "bank_prepaid",
+              "issuer": "Bank Negara Indonesia (BNI)",
+              "currency": "IDR",
+              "cardFee": 25000.0,
+              "defaultTapFare": 3500.0,
+              "dailyCap": 14000.0,
+              "primaryColorHex": "0xFF005E6A",
+              "secondaryColorHex": "0xFFF26522",
+              "nfcProtocol": "ISO 14443-4 (Smart Card)",
+              "benefitsEn": "Contactless e-money for TransJakarta, KRL, MRT & LRT Jabodebek",
+              "benefitsAr": "بطاقة دفع إلكتروني لحافلات ومترو وقطارات جاكرتا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            }
           ]
         },
         {
@@ -834,13 +1680,117 @@
           "isDefaultSelected": false,
           "icon": "directions_bus_rounded",
           "bounds": {
-            "longitudeWest": 106.8,
-            "longitudeEast": 106.9,
-            "latitudeSouth": -6.3,
-            "latitudeNorth": -6.2
+            "longitudeWest": 114.43,
+            "longitudeEast": 115.72,
+            "latitudeSouth": -8.85,
+            "latitudeNorth": -8.06
           },
           "supportedRideProviders": [
-            "grab"
+            "grab",
+            "gojek"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "TJ: Transjakarta (TIJE) & JakLingko",
+            "officialPortalUrl": "https://jaklingkoindonesia.co.id",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": true
+          },
+          "transitCards": [
+            {
+              "code": "id_jakarta_jaklingko",
+              "nameEn": "JakLingko Integrated Card",
+              "nameAr": "بطاقة جاك لينغكو المتكاملة",
+              "tier": "standard",
+              "issuer": "PT JakLingko Indonesia",
+              "currency": "IDR",
+              "cardFee": 30000.0,
+              "defaultTapFare": 3500.0,
+              "dailyCap": 10000.0,
+              "primaryColorHex": "0xFF0D47A1",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Rp 10,000 max 3-hour multi-modal cap across TransJakarta, MRT & LRT + Rp 0 Mikrotrans",
+              "benefitsAr": "حد أقصى ١٠٬٠٠٠ روبية للتنقل المتكامل خلال ٣ ساعات ومجاناً للميكروترانس",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            },
+            {
+              "code": "id_jakarta_kai_kmt",
+              "nameEn": "KMT (Kartu Multi Trip — KAI Commuter)",
+              "nameAr": "بطاقة KMT لقطارات جاكرتا الضواحي",
+              "tier": "standard",
+              "issuer": "KAI Commuter",
+              "currency": "IDR",
+              "cardFee": 40000.0,
+              "defaultTapFare": 3000.0,
+              "dailyCap": 15000.0,
+              "primaryColorHex": "0xFFB71C1C",
+              "secondaryColorHex": "0xFFF57C00",
+              "nfcProtocol": "FeliCa (ISO 18092 / Sony FeliCa)",
+              "benefitsEn": "Fastest gate tap response on KRL Commuter Line, MRT Jakarta, LRT & TransJakarta",
+              "benefitsAr": "بطاقة قطارات الضواحي KRL ومترو جاكرتا وحافلات ترانس جاكرتا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            },
+            {
+              "code": "id_jakarta_bca_flazz",
+              "nameEn": "BCA Flazz (Gen 2 NFC)",
+              "nameAr": "بطاقة BCA Flazz الذكية",
+              "tier": "bank_prepaid",
+              "issuer": "Bank Central Asia (BCA)",
+              "currency": "IDR",
+              "cardFee": 25000.0,
+              "defaultTapFare": 3500.0,
+              "dailyCap": 14000.0,
+              "primaryColorHex": "0xFF003399",
+              "secondaryColorHex": "0xFF1976D2",
+              "nfcProtocol": "ISO 14443-4 (DESFire / NFC Top-Up)",
+              "benefitsEn": "Accepted on all TransJakarta, KRL, MRT, LRT & Toll gates; instant NFC top-up via BCA mobile",
+              "benefitsAr": "مقبولة في جميع وسائل النقل في جاكرتا مع شحن فوري عبر الهاتف",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            },
+            {
+              "code": "id_jakarta_mandiri_emoney",
+              "nameEn": "Mandiri e-Money Card",
+              "nameAr": "بطاقة مونديري e-Money",
+              "tier": "bank_prepaid",
+              "issuer": "Bank Mandiri",
+              "currency": "IDR",
+              "cardFee": 25000.0,
+              "defaultTapFare": 3500.0,
+              "dailyCap": 14000.0,
+              "primaryColorHex": "0xFF002966",
+              "secondaryColorHex": "0xFFFFB300",
+              "nfcProtocol": "ISO 14443-A (MIFARE / NFC Top-Up)",
+              "benefitsEn": "Universal Jabodetabek transit & toll card; top up via Livin' by Mandiri NFC",
+              "benefitsAr": "بطاقة الدفع الإلكتروني الشاملة للنقل في جاكرتا الكبرى",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            },
+            {
+              "code": "id_jakarta_bni_tapcash",
+              "nameEn": "BNI TapCash Card",
+              "nameAr": "بطاقة BNI TapCash",
+              "tier": "bank_prepaid",
+              "issuer": "Bank Negara Indonesia (BNI)",
+              "currency": "IDR",
+              "cardFee": 25000.0,
+              "defaultTapFare": 3500.0,
+              "dailyCap": 14000.0,
+              "primaryColorHex": "0xFF005E6A",
+              "secondaryColorHex": "0xFFF26522",
+              "nfcProtocol": "ISO 14443-4 (Smart Card)",
+              "benefitsEn": "Contactless e-money for TransJakarta, KRL, MRT & LRT Jabodebek",
+              "benefitsAr": "بطاقة دفع إلكتروني لحافلات ومترو وقطارات جاكرتا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": true
+            }
           ]
         }
       ]
@@ -890,7 +1840,40 @@
             ]
           },
           "supportedRideProviders": [
-            "grab"
+            "grab",
+            "bolt",
+            "indrive"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Rail Transit",
+            "officialPortalUrl": "https://developer.data.gov.my/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "my_rail_smart_card",
+              "nameEn": "Rail Transit Smart Card",
+              "nameAr": "بطاقة نقل السكك الحديدية",
+              "tier": "standard",
+              "issuer": "Prasarana Malaysia",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for Rail",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في السكك الحديدية",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -941,7 +1924,39 @@
           },
           "isSupportRT": false,
           "supportedRideProviders": [
-            "uber"
+            "uber",
+            "bolt"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "EU Sleeper Train Transit",
+            "officialPortalUrl": "https://jbb.ghsq.de/gtfs/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "nl_eu_sleeper_train_smart_card",
+              "nameEn": "EU Sleeper Train Transit Smart Card",
+              "nameAr": "بطاقة نقل قطار النوم في الاتحاد الأوروبي",
+              "tier": "standard",
+              "issuer": "JBB GTFS",
+              "currency": "USD",
+              "cardFee": 5.0,
+              "defaultTapFare": 1.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-A (MIFARE)",
+              "benefitsEn": "Reloadable contactless transit card for EU Sleeper Train",
+              "benefitsAr": "بطاقة نقل ذكية قابلة لإعادة الشحن في قطار النوم في الاتحاد الأوروبي",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]
@@ -994,8 +2009,2728 @@
           },
           "isSupportRT": true,
           "supportedRideProviders": [
+            "otaxi",
+            "yango"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr",
+              "cash_onboard"
+            ],
+            "officialAppName": "Mwasalat Oman",
+            "officialPortalUrl": "https://mwasalat.om",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "om_mwasalat_sayir",
+              "nameEn": "Mwasalat Sayir Smart Card",
+              "nameAr": "بطاقة ساير مواصلات عُمان",
+              "tier": "standard",
+              "issuer": "Mwasalat Oman",
+              "currency": "OMR",
+              "cardFee": 2.0,
+              "defaultTapFare": 0.5,
+              "dailyCap": 2.5,
+              "primaryColorHex": "0xFFB71C1C",
+              "secondaryColorHex": "0xFFD32F2F",
+              "nfcProtocol": "ISO 14443-4 (Smart Card)",
+              "benefitsEn": "Contactless tap card for Muscat city buses & intercity Mwasalat routes",
+              "benefitsAr": "بطاقة الدفع الذكية لحافلات مواصلات في مسقط والخطوط بين المدن",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "QA",
+      "nameEn": "Qatar",
+      "nameAr": "قطر",
+      "flag": "assets/images/flags/qa.svg",
+      "regions": [
+        {
+          "id": "QA_Bus",
+          "nameEn": "Qatar",
+          "nameAr": "قطر",
+          "subtitleEn": "Mowasalat Karwa Buses (~{} MB)",
+          "subtitleAr": "مواصلات كروة (~ {} ميجابايت)",
+          "countryCode": "QA",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/QA/qa_bus_gtfs.db",
+          "estimatedSizeMb": 10,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": 50.75,
+            "longitudeEast": 51.65,
+            "latitudeSouth": 24.45,
+            "latitudeNorth": 26.2
+          },
+          "attribution": [
+            {
+              "providerName": "Mowasalat (Karwa)",
+              "descriptionEn": "Official public transport static schedule and route network in Qatar.",
+              "descriptionAr": "شبكة وجدول مواعيد النقل العام الرسمي في دولة قطر.",
+              "url": "https://www.mowasalat.com/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "QA_Bus",
+                "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://mobile.mowasalat.com/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": false,
+          "supportedRideProviders": [
+            "karwa",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "Karwa Journey Planner",
+            "officialPortalUrl": "https://www.mowasalat.com",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "qa_bus_karwa_classic",
+              "nameEn": "Karwa Classic Smart Card",
+              "nameAr": "بطاقة كروة كلاسيك الذكية",
+              "tier": "standard",
+              "issuer": "Mowasalat (Karwa)",
+              "currency": "QAR",
+              "cardFee": 30.0,
+              "defaultTapFare": 3.0,
+              "dailyCap": 12.0,
+              "primaryColorHex": "0xFF00695C",
+              "secondaryColorHex": "0xFF26A69A",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Reloadable long-term e-wallet for all Karwa public buses across Qatar",
+              "benefitsAr": "بطاقة دائمة قابلة لإعادة الشحن لجميع حافلات كروة في قطر",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "qa_bus_karwa_unlimited_24h",
+              "nameEn": "Karwa Unlimited 24-Hour Card",
+              "nameAr": "بطاقة كروة غير المحدودة (٢٤ ساعة)",
+              "tier": "ticket",
+              "issuer": "Mowasalat (Karwa)",
+              "currency": "QAR",
+              "cardFee": 20.0,
+              "defaultTapFare": 0.0,
+              "dailyCap": 20.0,
+              "primaryColorHex": "0xFF1565C0",
+              "secondaryColorHex": "0xFF42A5F5",
+              "nfcProtocol": "ISO 14443-A (MIFARE Ultralight)",
+              "benefitsEn": "Unlimited Karwa bus trips across Doha & Qatar within 24 hours for QAR 20",
+              "benefitsAr": "رحلات غير محدودة بحافلات كروة لمدة ٢٤ ساعة مقابل ٢٠ ريال",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "qa_bus_karwa_limited_2trip",
+              "nameEn": "Karwa Limited 2-Trip Card (24h)",
+              "nameAr": "بطاقة كروة المحدودة (رحلتان خلال ٢٤ ساعة)",
+              "tier": "ticket",
+              "issuer": "Mowasalat (Karwa)",
+              "currency": "QAR",
+              "cardFee": 10.0,
+              "defaultTapFare": 0.0,
+              "dailyCap": 10.0,
+              "primaryColorHex": "0xFF455A64",
+              "secondaryColorHex": "0xFF78909C",
+              "nfcProtocol": "ISO 14443-A (MIFARE Ultralight)",
+              "benefitsEn": "Includes 2 Karwa bus journeys within 24 hours of first tap for QAR 10",
+              "benefitsAr": "تشمل رحلتين بحافلات كروة خلال ٢٤ ساعة مقابل ١٠ ريال",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "QA_Metro",
+          "nameEn": "Doha Metro",
+          "nameAr": "مترو الدوحة",
+          "subtitleEn": "Red, Green, Gold Lines (~{} MB)",
+          "subtitleAr": "الخطوط الأحمر، الأخضر، الذهبي (~ {} ميجابايت)",
+          "countryCode": "QA",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/QA/qa_metro_gtfs.db",
+          "estimatedSizeMb": 12,
+          "isDefaultSelected": true,
+          "icon": "subway_rounded",
+          "bounds": {
+            "longitudeWest": 51.34,
+            "longitudeEast": 51.62,
+            "latitudeSouth": 25.18,
+            "latitudeNorth": 25.43
+          },
+          "attribution": [
+            {
+              "providerName": "Qatar Rail",
+              "descriptionEn": "Official Doha Metro network operated by RKH Qitarat.",
+              "descriptionAr": "شبكة مترو الدوحة الرسمية بتشغيل شركة آر كيه إتش قطارات.",
+              "url": "https://www.qr.com.qa/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "QA_Metro",
+                "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://www.qr.com.qa/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              }
+            ]
+          },
+          "isSupportRT": false,
+          "supportedRideProviders": [
+            "karwa",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "Qatar Rail App",
+            "officialPortalUrl": "https://www.qr.com.qa",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "qa_metro_standard",
+              "nameEn": "Doha Metro Standard Travel Card",
+              "nameAr": "بطاقة مترو الدوحة العادية",
+              "tier": "standard",
+              "issuer": "Qatar Rail",
+              "currency": "QAR",
+              "cardFee": 10.0,
+              "defaultTapFare": 2.0,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF8A1538",
+              "secondaryColorHex": "0xFFB71C1C",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "QAR 2 per journey (QAR 6 daily cap) for Standard & Family cabins on Doha Metro & Lusail Tram",
+              "benefitsAr": "٢ ريال للرحلة (بحد أقصى ٦ ريال يومياً) للمقصورة العادية والعائلية في المترو والترام",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "qa_metro_goldclub",
+              "nameEn": "Doha Metro Goldclub Travel Card",
+              "nameAr": "بطاقة مترو الدوحة الذهبية (Goldclub)",
+              "tier": "gold",
+              "issuer": "Qatar Rail",
+              "currency": "QAR",
+              "cardFee": 100.0,
+              "defaultTapFare": 10.0,
+              "dailyCap": 30.0,
+              "primaryColorHex": "0xFF8D6E00",
+              "secondaryColorHex": "0xFFD4AF37",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "VIP Goldclub cabin access on Doha Metro & Lusail Tram (QAR 10/trip, QAR 30 daily cap)",
+              "benefitsAr": "دخول مقصورة النادي الذهبي الفاخرة في مترو الدوحة وترام لوسيل",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "QA_Tram",
+          "nameEn": "Lusail Tram",
+          "nameAr": "ترام لوسيل",
+          "subtitleEn": "Orange, Pink, Turquoise Lines (~{} MB)",
+          "subtitleAr": "الخطوط البرتقالي، الوردي، الفيروزي (~ {} ميجابايت)",
+          "countryCode": "QA",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/QA/qa_tram_gtfs.db",
+          "estimatedSizeMb": 6,
+          "isDefaultSelected": false,
+          "icon": "tram_rounded",
+          "bounds": {
+            "longitudeWest": 51.48,
+            "longitudeEast": 51.53,
+            "latitudeSouth": 25.36,
+            "latitudeNorth": 25.44
+          },
+          "attribution": [
+            {
+              "providerName": "Qatar Rail",
+              "descriptionEn": "Official Lusail Tram network operated by RKH Qitarat.",
+              "descriptionAr": "شبكة ترام لوسيل الرسمية بتشغيل شركة آر كيه إتش قطارات.",
+              "url": "https://www.qr.com.qa/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/asia/gcc-states-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "QA_Tram",
+                "pipelineType": "repo",
+                "staticGtfs": "",
+                "sourceUrl": "https://www.qr.com.qa/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              }
+            ]
+          },
+          "isSupportRT": false,
+          "supportedRideProviders": [
+            "karwa",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "Qatar Rail App",
+            "officialPortalUrl": "https://www.qr.com.qa",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "qa_tram_standard",
+              "nameEn": "Qatar Rail Standard Card (Metro & Tram)",
+              "nameAr": "بطاقة ريل قطر العادية (المترو والترام)",
+              "tier": "standard",
+              "issuer": "Qatar Rail",
+              "currency": "QAR",
+              "cardFee": 10.0,
+              "defaultTapFare": 2.0,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFF006064",
+              "secondaryColorHex": "0xFF00ACC1",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Tap-in & tap-out on all Lusail Tram & Doha Metro stations (QAR 2/trip, QAR 6 daily cap)",
+              "benefitsAr": "بطاقة موحدة لترام لوسيل ومترو الدوحة (٢ ريال للرحلة)",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "qa_tram_goldclub",
+              "nameEn": "Qatar Rail Goldclub Card",
+              "nameAr": "بطاقة ريل قطر الذهبية (Goldclub)",
+              "tier": "gold",
+              "issuer": "Qatar Rail",
+              "currency": "QAR",
+              "cardFee": 100.0,
+              "defaultTapFare": 10.0,
+              "dailyCap": 30.0,
+              "primaryColorHex": "0xFF8D6E00",
+              "secondaryColorHex": "0xFFD4AF37",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "VIP Goldclub privileges across Lusail Tram & Doha Metro",
+              "benefitsAr": "مزايا الدرجة الذهبية في ترام لوسيل ومترو الدوحة",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PL",
+      "nameEn": "Poland",
+      "nameAr": "بولندا",
+      "flag": "assets/images/flags/pl.svg",
+      "regions": [
+        {
+          "id": "PL_Warszawa",
+          "nameEn": "Warsaw & Mazovia",
+          "nameAr": "وارسو ومازوفيا",
+          "subtitleEn": "Metro, Trams, Buses & Suburban (~{} MB)",
+          "subtitleAr": "مترو، ترام، حافلات وقطارات الضواحي (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_warszawa_gtfs.db",
+          "estimatedSizeMb": 65,
+          "isDefaultSelected": true,
+          "icon": "subway_rounded",
+          "bounds": {
+            "longitudeWest": 20.4,
+            "longitudeEast": 22.4,
+            "latitudeSouth": 51.9,
+            "latitudeNorth": 52.6
+          },
+          "attribution": [
+            {
+              "providerName": "ZTM Warszawa & ODT",
+              "descriptionEn": "Official Warsaw and Mazovia transport authorities open data.",
+              "descriptionAr": "بيانات النقل المفتوحة الرسمية لهيئة النقل بوارسو ومازوفيا.",
+              "url": "https://www.ztm.waw.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Warszawa_ZTM",
+                "pipelineType": "download",
+                "staticGtfs": "https://mkuran.pl/gtfs/warsaw.zip",
+                "sourceUrl": "https://mkuran.pl/gtfs/warsaw.zip",
+                "gtfsRtTripUpdates": "https://cdn.zbiorkom.live/gtfs-rt/warsaw.pb",
+                "gtfsRtVehiclePositions": "https://mkuran.pl/gtfs/warsaw/vehicles.pb",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Warszawa_GPA",
+                "pipelineType": "download",
+                "staticGtfs": "https://api.odt.org.pl/feed/55/google_transit.zip",
+                "sourceUrl": "https://gpagrodzisk.pl/",
+                "gtfsRtTripUpdates": "https://api.odt.org.pl/feed/rt/18/trip_update/",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Warszawa_Siedlce",
+                "pipelineType": "download",
+                "staticGtfs": "https://ftp.mpk.siedlce.pl/GTFS-ST/GTFS.zip",
+                "sourceUrl": "https://mpk.siedlce.pl/",
+                "gtfsRtTripUpdates": "https://ftp.mpk.siedlce.pl/GTFS-RT/trip_updates.bin",
+                "gtfsRtVehiclePositions": "https://ftp.mpk.siedlce.pl/GTFS-RT/vehicle_positions.bin",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
             "uber",
-            "careem"
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "mobiWAWA / WTP Warszawa",
+            "officialPortalUrl": "https://www.wtp.waw.pl",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_warsaw_wkm",
+              "nameEn": "Warszawska Karta Miejska (WKM)",
+              "nameAr": "بطاقة مدينة وارسو الذكية (WKM)",
+              "tier": "standard",
+              "issuer": "ZTM / WTP Warszawa",
+              "currency": "PLN",
+              "cardFee": 14.0,
+              "defaultTapFare": 4.4,
+              "dailyCap": 15.0,
+              "primaryColorHex": "0xFFC62828",
+              "secondaryColorHex": "0xFFEF5350",
+              "nfcProtocol": "ISO 14443-A (MIFARE Classic / Plus)",
+              "benefitsEn": "30-day & 90-day Zone 1/2 passes on Warsaw Metro, Trams, Buses & SKM Rail",
+              "benefitsAr": "بطاقة اشتراكات المترو والترام والحافلات وقطارات SKM في وارسو",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "pl_warsaw_karta_warszawiaka",
+              "nameEn": "Karta Warszawiaka (Resident Discount Card)",
+              "nameAr": "بطاقة سكان وارسو المخفضة",
+              "tier": "concession",
+              "issuer": "ZTM / WTP Warszawa",
+              "currency": "PLN",
+              "cardFee": 0.0,
+              "defaultTapFare": 3.4,
+              "dailyCap": 12.0,
+              "primaryColorHex": "0xFF8E24AA",
+              "secondaryColorHex": "0xFFBA68C8",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire / mobiWAWA)",
+              "benefitsEn": "Discounted 30/90-day commuter pass tariff for Warsaw taxpayers (PLN 98 / 30 days)",
+              "benefitsAr": "تعرفة مخفضة لسكان مدينة وارسو على الاشتراكات الشهرية",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Krakow",
+          "nameEn": "Kraków & Małopolska",
+          "nameAr": "كراكوف ومالوبولسكا",
+          "subtitleEn": "Trams, City & Regional Buses (~{} MB)",
+          "subtitleAr": "ترام، حافلات حضرية وإقليمية (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_krakow_gtfs.db",
+          "estimatedSizeMb": 40,
+          "isDefaultSelected": false,
+          "icon": "tram_rounded",
+          "bounds": {
+            "longitudeWest": 19.3,
+            "longitudeEast": 20.6,
+            "latitudeSouth": 49.8,
+            "latitudeNorth": 50.4
+          },
+          "attribution": [
+            {
+              "providerName": "ZTP Kraków & ODT",
+              "descriptionEn": "Kraków Public Transport and agglomeration open data.",
+              "descriptionAr": "بيانات النقل العام المفتوحة لمدينة كراكوف والمناطق المجاورة.",
+              "url": "https://ztp.krakow.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Krakow_ZTP",
+                "pipelineType": "download",
+                "staticGtfs": "https://gtfs.ztp.krakow.pl/GTFS_KRK.zip",
+                "sourceUrl": "https://gtfs.ztp.krakow.pl/",
+                "gtfsRtTripUpdates": "https://gtfs.ztp.krakow.pl/TripUpdates.pb",
+                "gtfsRtVehiclePositions": "https://gtfs.ztp.krakow.pl/VehiclePositions.pb",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Krakow_Olkusz",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/olkusz-gtfs.zip",
+                "sourceUrl": "https://zkgkm.pl/",
+                "gtfsRtTripUpdates": "https://api.odt.org.pl/feed/rt/5/trip_update/",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Krakow_Chrzanow",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/zkkm-gtfs.zip",
+                "sourceUrl": "https://zkkm.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Krakow_Bochnia",
+                "pipelineType": "download",
+                "staticGtfs": "https://api.odt.org.pl/feed/21/GTFS_RPKBochnia.zip",
+                "sourceUrl": "https://api.odt.org.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "iMKA / Karta Krakowska",
+            "officialPortalUrl": "https://ztp.krakow.pl",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_krakow_kkm",
+              "nameEn": "Krakowska Karta Miejska (KKM / Karta Krakowska)",
+              "nameAr": "بطاقة مدينة كراكوف (KKM)",
+              "tier": "standard",
+              "issuer": "ZTP Kraków",
+              "currency": "PLN",
+              "cardFee": 10.0,
+              "defaultTapFare": 4.0,
+              "dailyCap": 17.0,
+              "primaryColorHex": "0xFF0277BD",
+              "secondaryColorHex": "0xFF29B6F6",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "City & agglomeration tram/bus period passes and resident discounts in Kraków",
+              "benefitsAr": "بطاقة الترام والحافلات والاشتراكات المخفضة في كراكوف",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Trojmiasto",
+          "nameEn": "Tricity (Gdańsk, Gdynia, Sopot)",
+          "nameAr": "ترويشياستو (غدانسك، غدينيا، سوبوت)",
+          "subtitleEn": "Trams, Buses, Urban Rail SKM (~{} MB)",
+          "subtitleAr": "ترام، حافلات، قطار الضواحي SKM (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_trojmiasto_gtfs.db",
+          "estimatedSizeMb": 30,
+          "isDefaultSelected": false,
+          "icon": "directions_railway_rounded",
+          "bounds": {
+            "longitudeWest": 16.8,
+            "longitudeEast": 19.1,
+            "latitudeSouth": 54.2,
+            "latitudeNorth": 54.7
+          },
+          "attribution": [
+            {
+              "providerName": "ZTM Gdańsk & ZKM Gdynia & SKM",
+              "descriptionEn": "Official Tricity transport authorities and SKM railway open data.",
+              "descriptionAr": "بيانات النقل المفتوحة لهيئات النقل بغدانسك وغدينيا وسكك حديد SKM.",
+              "url": "https://ztm.gda.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Trojmiasto_Gdansk",
+                "pipelineType": "download",
+                "staticGtfs": "https://ckan.multimediagdansk.pl/dataset/c24aa637-3619-4dc2-a171-a23eec8f2172/resource/30e783e4-2bec-4a7d-bb22-ee3e3b26ca96/download/gtfsgoogle.zip",
+                "sourceUrl": "https://ckan.multimediagdansk.pl/",
+                "gtfsRtTripUpdates": "http://ckan2.multimediagdansk.pl/gtfs-rt?feed=tripUpdates",
+                "gtfsRtVehiclePositions": "http://ckan2.multimediagdansk.pl/gtfs-rt?feed=vehiclePositions",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Trojmiasto_Gdynia",
+                "pipelineType": "download",
+                "staticGtfs": "http://api.zdiz.gdynia.pl/pt/gtfs.zip",
+                "sourceUrl": "https://zkmgdynia.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Trojmiasto_SKM",
+                "pipelineType": "download",
+                "staticGtfs": "https://www.skm.pkp.pl/gtfs-mi-kpd.zip",
+                "sourceUrl": "https://www.skm.pkp.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              },
+              {
+                "id": "PL_Trojmiasto_Slupsk",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/slupsk-gtfs.zip",
+                "sourceUrl": "https://zimslupsk.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "System FALA",
+            "officialPortalUrl": "https://systemfala.pl",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_trojmiasto_fala",
+              "nameEn": "System FALA Card (Gdańsk, Gdynia, Sopot, SKM)",
+              "nameAr": "بطاقة نظام FALA الموحدة (ترويشياستو)",
+              "tier": "standard",
+              "issuer": "InnoBaltica / ZTM Gdańsk & ZKM Gdynia",
+              "currency": "PLN",
+              "cardFee": 0.0,
+              "defaultTapFare": 4.8,
+              "dailyCap": 24.0,
+              "primaryColorHex": "0xFF004D40",
+              "secondaryColorHex": "0xFF00897B",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire EV2)",
+              "benefitsEn": "Unified tap-in/tap-out best-fare optimization across Tricity trams, buses & SKM rail",
+              "benefitsAr": "بطاقة موحدة للترام والحافلات وقطارات SKM في غدانسك وغدينيا وسوبوت",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_GZM",
+          "nameEn": "Metropolia GZM (Upper Silesia & Zagłębie)",
+          "nameAr": "متروبوليا غي زي إم (سيليزيا وزاغويمبيه)",
+          "subtitleEn": "Trams, City & Regional Buses (~{} MB)",
+          "subtitleAr": "ترام، حافلات حضرية وإقليمية (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_gzm_gtfs.db",
+          "estimatedSizeMb": 45,
+          "isDefaultSelected": false,
+          "icon": "directions_transit_rounded",
+          "bounds": {
+            "longitudeWest": 18.4,
+            "longitudeEast": 19.5,
+            "latitudeSouth": 50.0,
+            "latitudeNorth": 50.9
+          },
+          "attribution": [
+            {
+              "providerName": "Zarząd Transportu Metropolitalnego (ZTM GZM)",
+              "descriptionEn": "Upper Silesian and Zagłębie metropolitan transport open data.",
+              "descriptionAr": "بيانات النقل المفتوحة لمنطقة سيليزيا وزاغويمبيه الحضرية.",
+              "url": "https://transportgzm.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_GZM_ZTM",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/gzm-extend-gtfs.zip",
+                "sourceUrl": "https://transportgzm.pl/",
+                "gtfsRtTripUpdates": "https://gtfsrt.transportgzm.pl:5443/gtfsrt/gzm/tripUpdates",
+                "gtfsRtVehiclePositions": "https://gtfsrt.transportgzm.pl:5443/gtfsrt/gzm/vehiclePositions",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_GZM_Rybnik",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/rybnik-gtfs.zip",
+                "sourceUrl": "https://km.rybnik.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_GZM_Czestochowa",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/czestochowa-gtfs.zip",
+                "sourceUrl": "https://mpk.czest.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "Transport GZM",
+            "officialPortalUrl": "https://transportgzm.pl",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_gzm_metrokarta",
+              "nameEn": "Metrokarta Transport GZM (ŚKUP)",
+              "nameAr": "بطاقة متروكارتا سيليزيا (GZM)",
+              "tier": "standard",
+              "issuer": "ZTM Metropolia GZM",
+              "currency": "PLN",
+              "cardFee": 0.0,
+              "defaultTapFare": 4.6,
+              "dailyCap": 13.0,
+              "primaryColorHex": "0xFFAD1457",
+              "secondaryColorHex": "0xFFEC407A",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Distance-based & 24h/30-day Metrobilet passes across 41 Upper Silesian cities",
+              "benefitsAr": "بطاقة موحدة للتنقل بالحافلات والترام والقطارات في إقليم سيليزيا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Wroclaw",
+          "nameEn": "Wrocław & Lower Silesia",
+          "nameAr": "فروتسواف وسيليزيا السفلى",
+          "subtitleEn": "Trams & Agglomeration Buses (~{} MB)",
+          "subtitleAr": "ترام وحافلات التجمع الحضري (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_wroclaw_gtfs.db",
+          "estimatedSizeMb": 25,
+          "isDefaultSelected": false,
+          "icon": "tram_rounded",
+          "bounds": {
+            "longitudeWest": 16.0,
+            "longitudeEast": 17.3,
+            "latitudeSouth": 50.6,
+            "latitudeNorth": 51.3
+          },
+          "attribution": [
+            {
+              "providerName": "MPK Wrocław & ODT",
+              "descriptionEn": "Wrocław Municipal Transport and Lower Silesia bus networks.",
+              "descriptionAr": "بيانات النقل العام لمدينة فروتسواف ومحافظة سيليزيا السفلى.",
+              "url": "https://mpk.wroc.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Wroclaw_MPK",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/wroclaw-gtfs.zip",
+                "sourceUrl": "https://mpk.wroc.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Wroclaw_Walbrzych_MUZK",
+                "pipelineType": "download",
+                "staticGtfs": "https://api.odt.org.pl/feed/19/MUZK.zip",
+                "sourceUrl": "https://um.walbrzych.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Wroclaw_Walbrzych_SKA",
+                "pipelineType": "download",
+                "staticGtfs": "https://api.odt.org.pl/feed/20/SKA.zip",
+                "sourceUrl": "https://um.walbrzych.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": false,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "URBANCARD Wrocław",
+            "officialPortalUrl": "https://urbancard.pl",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_wroclaw_urbancard",
+              "nameEn": "Wrocław URBANCARD EP",
+              "nameAr": "بطاقة أوربان كارد فروتسواف",
+              "tier": "standard",
+              "issuer": "MPK Wrocław",
+              "currency": "PLN",
+              "cardFee": 0.0,
+              "defaultTapFare": 4.6,
+              "dailyCap": 15.0,
+              "primaryColorHex": "0xFF1565C0",
+              "secondaryColorHex": "0xFF42A5F5",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Electronic purse & time-based passes for Wrocław trams and buses",
+              "benefitsAr": "محفظة إلكترونية واشتراكات للترام والحافلات في فروتسواف",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Poznan",
+          "nameEn": "Poznań",
+          "nameAr": "بوزنان",
+          "subtitleEn": "Trams & City Buses (~{} MB)",
+          "subtitleAr": "ترام وحافلات المدينة (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_poznan_gtfs.db",
+          "estimatedSizeMb": 20,
+          "isDefaultSelected": false,
+          "icon": "tram_rounded",
+          "bounds": {
+            "longitudeWest": 16.6,
+            "longitudeEast": 17.2,
+            "latitudeSouth": 52.2,
+            "latitudeNorth": 52.6
+          },
+          "attribution": [
+            {
+              "providerName": "ZTM Poznań",
+              "descriptionEn": "Official Poznań Public Transport Authority schedule and real-time feeds.",
+              "descriptionAr": "بيانات ومواعيد هيئة النقل العام بمدينة بوزنان.",
+              "url": "https://www.ztm.poznan.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Poznan_ZTM",
+                "pipelineType": "download",
+                "staticGtfs": "https://www.ztm.poznan.pl/pl/dla-deweloperow/getGTFSFile",
+                "sourceUrl": "https://www.ztm.poznan.pl/",
+                "gtfsRtTripUpdates": "https://www.ztm.poznan.pl/pl/dla-deweloperow/getGtfsRtFile/?file=trip_updates.pb",
+                "gtfsRtVehiclePositions": "https://www.ztm.poznan.pl/pl/dla-deweloperow/getGtfsRtFile/?file=vehicle_positions.pb",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr",
+              "agency_portal"
+            ],
+            "officialAppName": "PEKA Poznań",
+            "officialPortalUrl": "https://www.peka.poznan.pl",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_poznan_peka",
+              "nameEn": "PEKA Card (tPortmonetka)",
+              "nameAr": "بطاقة بيكا بوزنان (PEKA)",
+              "tier": "standard",
+              "issuer": "ZTM Poznań",
+              "currency": "PLN",
+              "cardFee": 12.0,
+              "defaultTapFare": 4.0,
+              "dailyCap": 15.0,
+              "primaryColorHex": "0xFF2E7D32",
+              "secondaryColorHex": "0xFF66BB6A",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Stop-by-stop progressive fare deduction via tPortmonetka tap-in/tap-out",
+              "benefitsAr": "حساب التعرفة حسب عدد المحطات الفعلي عبر محفظة tPortmonetka",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Szczecin",
+          "nameEn": "Szczecin",
+          "nameAr": "شتشين",
+          "subtitleEn": "Trams & City Buses (~{} MB)",
+          "subtitleAr": "ترام وحافلات المدينة (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_szczecin_gtfs.db",
+          "estimatedSizeMb": 15,
+          "isDefaultSelected": false,
+          "icon": "tram_rounded",
+          "bounds": {
+            "longitudeWest": 14.3,
+            "longitudeEast": 14.8,
+            "latitudeSouth": 53.3,
+            "latitudeNorth": 53.6
+          },
+          "attribution": [
+            {
+              "providerName": "ZDiTM Szczecin",
+              "descriptionEn": "Road and Public Transport Authority in Szczecin open data.",
+              "descriptionAr": "بيانات الطرق والنقل العام الرسمية لمدينة شتشين.",
+              "url": "https://www.zditm.szczecin.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Szczecin_ZDiTM",
+                "pipelineType": "download",
+                "staticGtfs": "https://www.zditm.szczecin.pl/storage/gtfs/gtfs.zip",
+                "sourceUrl": "https://www.zditm.szczecin.pl/",
+                "gtfsRtTripUpdates": "https://www.zditm.szczecin.pl/storage/gtfs/gtfs-rt-trips.pb",
+                "gtfsRtVehiclePositions": "https://www.zditm.szczecin.pl/storage/gtfs/gtfs-rt-vehicles.pb",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr"
+            ],
+            "officialAppName": "Szczecin Public Transport",
+            "officialPortalUrl": "https://www.zditm.szczecin.pl/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_szczecin_city_card",
+              "nameEn": "Szczecin Karta Miejska",
+              "nameAr": "بطاقة شتشين الذكية",
+              "tier": "standard",
+              "issuer": "ZDiTM Szczecin",
+              "currency": "PLN",
+              "cardFee": 10.0,
+              "defaultTapFare": 4.0,
+              "dailyCap": 14.0,
+              "primaryColorHex": "0xFF283593",
+              "secondaryColorHex": "0xFF5C6BC0",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Contactless municipal transit card & period pass for Szczecin",
+              "benefitsAr": "بطاقة النقل العام الذكية في شتشين",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Lodz",
+          "nameEn": "Łódź & Pabianice",
+          "nameAr": "وودج وبابيانيتسه",
+          "subtitleEn": "Suburban Buses & Trams (~{} MB)",
+          "subtitleAr": "حافلات الضواحي والترام (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_lodz_gtfs.db",
+          "estimatedSizeMb": 5,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": 19.2,
+            "longitudeEast": 19.6,
+            "latitudeSouth": 51.6,
+            "latitudeNorth": 51.9
+          },
+          "attribution": [
+            {
+              "providerName": "MZK Pabianice & ODT",
+              "descriptionEn": "Pabianice public transport open data.",
+              "descriptionAr": "بيانات النقل العام في بابيانيتسه.",
+              "url": "https://komunikacjapabianice.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Lodz_Pabianice",
+                "pipelineType": "download",
+                "staticGtfs": "https://gtfs.mzkpabianice.pl/GTFS.zip",
+                "sourceUrl": "https://komunikacjapabianice.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": false,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr"
+            ],
+            "officialAppName": "Łódź & Pabianice Public Transport",
+            "officialPortalUrl": "https://komunikacjapabianice.pl/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_lodz_city_card",
+              "nameEn": "Łódź & Pabianice Karta Miejska",
+              "nameAr": "بطاقة وودج وبابيانيتسه الذكية",
+              "tier": "standard",
+              "issuer": "MZK Pabianice & ODT",
+              "currency": "PLN",
+              "cardFee": 10.0,
+              "defaultTapFare": 4.0,
+              "dailyCap": 14.0,
+              "primaryColorHex": "0xFF283593",
+              "secondaryColorHex": "0xFF5C6BC0",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Contactless municipal transit card & period pass for Łódź & Pabianice",
+              "benefitsAr": "بطاقة النقل العام الذكية في وودج وبابيانيتسه",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Bialystok",
+          "nameEn": "Białystok & Łomża",
+          "nameAr": "بياويستوك ووومزا",
+          "subtitleEn": "City Buses (~{} MB)",
+          "subtitleAr": "حافلات المدينة (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_bialystok_gtfs.db",
+          "estimatedSizeMb": 15,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": 22.0,
+            "longitudeEast": 23.4,
+            "latitudeSouth": 53.0,
+            "latitudeNorth": 53.3
+          },
+          "attribution": [
+            {
+              "providerName": "BKM Białystok & MPK Łomża",
+              "descriptionEn": "Białostocka Komunikacja Miejska & MPK Łomża open data.",
+              "descriptionAr": "بيانات النقل العام في بياويستوك ووومزا.",
+              "url": "https://www.komunikacja.bialystok.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Bialystok_BKM",
+                "pipelineType": "download",
+                "staticGtfs": "https://komunikacja.bialystok.pl/cms/File/download/gtfs/google_transit.zip",
+                "sourceUrl": "https://komunikacja.bialystok.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Bialystok_Lomza",
+                "pipelineType": "download",
+                "staticGtfs": "https://mpklomza.pl/dane-otwarte/GTFS-static.zip",
+                "sourceUrl": "https://mpklomza.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": false,
+          "supportedRideProviders": [
+            "bolt",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr"
+            ],
+            "officialAppName": "Białystok & Łomża Public Transport",
+            "officialPortalUrl": "https://www.komunikacja.bialystok.pl/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_bialystok_city_card",
+              "nameEn": "Białystok & Łomża Karta Miejska",
+              "nameAr": "بطاقة بياويستوك ووومزا الذكية",
+              "tier": "standard",
+              "issuer": "BKM Białystok & MPK Łomża",
+              "currency": "PLN",
+              "cardFee": 10.0,
+              "defaultTapFare": 4.0,
+              "dailyCap": 14.0,
+              "primaryColorHex": "0xFF283593",
+              "secondaryColorHex": "0xFF5C6BC0",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Contactless municipal transit card & period pass for Białystok & Łomża",
+              "benefitsAr": "بطاقة النقل العام الذكية في بياويستوك ووومزا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Rzeszow",
+          "nameEn": "Rzeszów & Subcarpathia",
+          "nameAr": "جيشوف وسوبكارباتيا",
+          "subtitleEn": "City & Regional Buses (~{} MB)",
+          "subtitleAr": "حافلات المدينة والحافلات الإقليمية (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_rzeszow_gtfs.db",
+          "estimatedSizeMb": 15,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": 21.4,
+            "longitudeEast": 22.3,
+            "latitudeSouth": 49.6,
+            "latitudeNorth": 50.2
+          },
+          "attribution": [
+            {
+              "providerName": "MPK Rzeszów & PKS & MKS Krosno",
+              "descriptionEn": "Rzeszów, Krosno, Jasło transit networks open data.",
+              "descriptionAr": "بيانات شبكات النقل في جيشوف وكروسنو وياسو.",
+              "url": "https://www.mpk.rzeszow.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Rzeszow_MPK",
+                "pipelineType": "download",
+                "staticGtfs": "https://www.mpkrzeszow.pl/gtfs/latest.zip",
+                "sourceUrl": "https://www.mpkrzeszow.pl/",
+                "gtfsRtTripUpdates": "https://www.mpkrzeszow.pl/gtfs/rt/gtfsrt.pb",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Rzeszow_PKS",
+                "pipelineType": "download",
+                "staticGtfs": "https://www.mpkrzeszow.pl/gtfs-pks/latest.zip",
+                "sourceUrl": "https://pks.rzeszow.pl/",
+                "gtfsRtTripUpdates": "https://www.mpkrzeszow.pl/gtfs-pks/rt/gtfsrt.pb",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Rzeszow_Krosno",
+                "pipelineType": "download",
+                "staticGtfs": "https://mks.ekrosno.pl/GTFS-ST/GTFS.zip",
+                "sourceUrl": "https://mks-krosno.pl/",
+                "gtfsRtTripUpdates": "https://mks.ekrosno.pl/GTFS-RT/trip_updates.bin",
+                "gtfsRtVehiclePositions": "https://mks.ekrosno.pl/GTFS-RT/vehicle_positions.bin",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Rzeszow_Jaslo",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/jaslo-gtfs.zip",
+                "sourceUrl": "https://www.mksjaslo.com.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "bolt",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr"
+            ],
+            "officialAppName": "Rzeszów & Subcarpathia Public Transport",
+            "officialPortalUrl": "https://www.mpk.rzeszow.pl/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_rzeszow_city_card",
+              "nameEn": "Rzeszów & Subcarpathia Karta Miejska",
+              "nameAr": "بطاقة جيشوف وسوبكارباتيا الذكية",
+              "tier": "standard",
+              "issuer": "MPK Rzeszów & PKS & MKS Krosno",
+              "currency": "PLN",
+              "cardFee": 10.0,
+              "defaultTapFare": 4.0,
+              "dailyCap": 14.0,
+              "primaryColorHex": "0xFF283593",
+              "secondaryColorHex": "0xFF5C6BC0",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Contactless municipal transit card & period pass for Rzeszów & Subcarpathia",
+              "benefitsAr": "بطاقة النقل العام الذكية في جيشوف وسوبكارباتيا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Kielce",
+          "nameEn": "Kielce",
+          "nameAr": "كيلسي",
+          "subtitleEn": "City Buses (~{} MB)",
+          "subtitleAr": "حافلات المدينة (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_kielce_gtfs.db",
+          "estimatedSizeMb": 10,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": 20.5,
+            "longitudeEast": 20.8,
+            "latitudeSouth": 50.8,
+            "latitudeNorth": 51.0
+          },
+          "attribution": [
+            {
+              "providerName": "ZTM Kielce",
+              "descriptionEn": "Zarząd Transportu Miejskiego w Kielcach official open data.",
+              "descriptionAr": "بيانات هيئة النقل العام الرسمية في كيلسي.",
+              "url": "https://ztm.kielce.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Kielce_ZTM",
+                "pipelineType": "download",
+                "staticGtfs": "https://ztm.kielce.pl/GTFS/GTFS.zip",
+                "sourceUrl": "https://ztm.kielce.pl/",
+                "gtfsRtTripUpdates": "https://ztm.kielce.pl/GTFS-RT/trip_updates.bin",
+                "gtfsRtVehiclePositions": "https://ztm.kielce.pl/GTFS-RT/vehicle_positions.bin",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "bolt",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr"
+            ],
+            "officialAppName": "Kielce Public Transport",
+            "officialPortalUrl": "https://ztm.kielce.pl/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_kielce_city_card",
+              "nameEn": "Kielce Karta Miejska",
+              "nameAr": "بطاقة كيلسي الذكية",
+              "tier": "standard",
+              "issuer": "ZTM Kielce",
+              "currency": "PLN",
+              "cardFee": 10.0,
+              "defaultTapFare": 4.0,
+              "dailyCap": 14.0,
+              "primaryColorHex": "0xFF283593",
+              "secondaryColorHex": "0xFF5C6BC0",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Contactless municipal transit card & period pass for Kielce",
+              "benefitsAr": "بطاقة النقل العام الذكية في كيلسي",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Lubuskie",
+          "nameEn": "Lubuskie (Gorzów & Zielona Góra)",
+          "nameAr": "لوبوسكي (غورزوف وزيلونا غورا)",
+          "subtitleEn": "Trams & City Buses (~{} MB)",
+          "subtitleAr": "ترام وحافلات المدينة (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_lubuskie_gtfs.db",
+          "estimatedSizeMb": 10,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": 15.0,
+            "longitudeEast": 15.6,
+            "latitudeSouth": 51.8,
+            "latitudeNorth": 52.8
+          },
+          "attribution": [
+            {
+              "providerName": "MZK Gorzów & MZK Zielona Góra",
+              "descriptionEn": "Lubuskie Voivodeship municipal transport open data.",
+              "descriptionAr": "بيانات النقل العام في محافظة لوبوسكي.",
+              "url": "https://mzk-gorzow.com.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Lubuskie_Gorzow",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/gorzow-gtfs.zip",
+                "sourceUrl": "https://mzk-gorzow.com.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              },
+              {
+                "id": "PL_Lubuskie_ZGora",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/zielona-gora-gtfs.zip",
+                "sourceUrl": "https://www.mzk.zgora.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": false,
+          "supportedRideProviders": [
+            "bolt",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr"
+            ],
+            "officialAppName": "Lubuskie (Gorzów & Zielona Góra) Public Transport",
+            "officialPortalUrl": "https://mzk-gorzow.com.pl/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_lubuskie_city_card",
+              "nameEn": "Lubuskie (Gorzów & Zielona Góra) Karta Miejska",
+              "nameAr": "بطاقة لوبوسكي (غورزوف وزيلونا غورا) الذكية",
+              "tier": "standard",
+              "issuer": "MZK Gorzów & MZK Zielona Góra",
+              "currency": "PLN",
+              "cardFee": 10.0,
+              "defaultTapFare": 4.0,
+              "dailyCap": 14.0,
+              "primaryColorHex": "0xFF283593",
+              "secondaryColorHex": "0xFF5C6BC0",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Contactless municipal transit card & period pass for Lubuskie (Gorzów & Zielona Góra)",
+              "benefitsAr": "بطاقة النقل العام الذكية في لوبوسكي (غورزوف وزيلونا غورا)",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Ilawa",
+          "nameEn": "Iława",
+          "nameAr": "إيلاوا",
+          "subtitleEn": "City Buses (~{} MB)",
+          "subtitleAr": "حافلات المدينة (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_ilawa_gtfs.db",
+          "estimatedSizeMb": 5,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": 19.5,
+            "longitudeEast": 19.7,
+            "latitudeSouth": 53.5,
+            "latitudeNorth": 53.7
+          },
+          "attribution": [
+            {
+              "providerName": "ZKM Iława",
+              "descriptionEn": "Zakład Komunikacji Miejskiej w Iławie open data.",
+              "descriptionAr": "بيانات النقل العام في إيلاوا.",
+              "url": "https://zkm.miastoilawa.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Ilawa_ZKM",
+                "pipelineType": "download",
+                "staticGtfs": "https://api.odt.org.pl/feed/30/gtfs-ILAWA.zip",
+                "sourceUrl": "https://zkm.miastoilawa.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": false,
+          "supportedRideProviders": [
+            "bolt",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "nfc_card",
+              "open_loop_emv",
+              "mobile_qr"
+            ],
+            "officialAppName": "Iława Public Transport",
+            "officialPortalUrl": "https://zkm.miastoilawa.pl/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_ilawa_city_card",
+              "nameEn": "Iława Karta Miejska",
+              "nameAr": "بطاقة إيلاوا الذكية",
+              "tier": "standard",
+              "issuer": "ZKM Iława",
+              "currency": "PLN",
+              "cardFee": 10.0,
+              "defaultTapFare": 4.0,
+              "dailyCap": 14.0,
+              "primaryColorHex": "0xFF283593",
+              "secondaryColorHex": "0xFF5C6BC0",
+              "nfcProtocol": "ISO 14443-4 (MIFARE DESFire)",
+              "benefitsEn": "Contactless municipal transit card & period pass for Iława",
+              "benefitsAr": "بطاقة النقل العام الذكية في إيلاوا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "PL_Train",
+          "nameEn": "Poland Railways",
+          "nameAr": "سكك حديد بولندا",
+          "subtitleEn": "PKP PLK, POLREGIO, KD, ŁKA, KMAL, KŚ (~{} MB)",
+          "subtitleAr": "السكك الحديدية الوطنية والإقليمية (~ {} ميجابايت)",
+          "countryCode": "PL",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/PL/pl_train_gtfs.db",
+          "estimatedSizeMb": 120,
+          "isDefaultSelected": false,
+          "icon": "directions_railway_rounded",
+          "bounds": {
+            "longitudeWest": 14.1,
+            "longitudeEast": 24.15,
+            "latitudeSouth": 49.0,
+            "latitudeNorth": 54.9
+          },
+          "attribution": [
+            {
+              "providerName": "PKP PLK, POLREGIO, KD, ŁKA, KM, KŚ & ODT",
+              "descriptionEn": "National & regional passenger rail operators in Poland open data.",
+              "descriptionAr": "مشغلو السكك الحديدية الوطنية والإقليمية للركاب في بولندا.",
+              "url": "https://www.plk-sa.pl/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/poland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "PL_Train_PKP",
+                "pipelineType": "download",
+                "staticGtfs": "https://gtfs.kasznia.net/static/polish-trains.zip",
+                "sourceUrl": "https://kasznia.net/",
+                "gtfsRtTripUpdates": "https://gtfs.kasznia.net/rt/polish-trains.pb",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              },
+              {
+                "id": "PL_Train_Polregio",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/polregio-gtfs.zip",
+                "sourceUrl": "https://polregio.pl/",
+                "gtfsRtTripUpdates": "",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              },
+              {
+                "id": "PL_Train_KD",
+                "pipelineType": "download",
+                "staticGtfs": "https://kd_sample:Hm5mEuPC%3F1h7@kd.kiedyprzyjedzie.pl/gtfs/kd_sample/google_transit.zip",
+                "sourceUrl": "https://kolejedolnoslaskie.pl/",
+                "gtfsRtTripUpdates": "https://api.odt.org.pl/feed/rt/4/trip_update/",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              },
+              {
+                "id": "PL_Train_LKA",
+                "pipelineType": "download",
+                "staticGtfs": "https://kolej-lka.pl/pliki/pn0e6eg45qcl4hd5/gtfs-2025-2026/zip/",
+                "sourceUrl": "https://lka.lodzkie.pl/",
+                "gtfsRtTripUpdates": "https://api.odt.org.pl/feed/rt/3/trip_update/",
+                "gtfsRtVehiclePositions": "https://api.odt.org.pl/feed/rt/3/vehicle_position/",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              },
+              {
+                "id": "PL_Train_KMAL",
+                "pipelineType": "download",
+                "staticGtfs": "https://data.odt.org.pl/gtfs/ska-gtfs.zip",
+                "sourceUrl": "https://kolejemalopolskie.com.pl/",
+                "gtfsRtTripUpdates": "https://gtfs.kolejemalopolskie.com.pl/GTFS-RT/trip_updates.pb",
+                "gtfsRtVehiclePositions": "https://gtfs.kolejemalopolskie.com.pl/GTFS-RT/vehicle_positions.pb",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              },
+              {
+                "id": "PL_Train_KS",
+                "pipelineType": "download",
+                "staticGtfs": "https://koleje-ks.pl/gtfs/2025-2026.zip",
+                "sourceUrl": "https://koleje-ks.pl/",
+                "gtfsRtTripUpdates": "https://api.odt.org.pl/feed/rt/20/trip_update/",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "bolt",
+            "uber"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "agency_portal",
+              "mobile_qr",
+              "nfc_card"
+            ],
+            "officialAppName": "PKP Intercity / Koleo / Bilkom",
+            "officialPortalUrl": "https://www.intercity.pl",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "pl_train_pkp_pass",
+              "nameEn": "PKP Intercity & POLREGIO Rail Card",
+              "nameAr": "بطاقة سكك حديد بولندا (PKP / POLREGIO)",
+              "tier": "standard",
+              "issuer": "PKP Intercity / POLREGIO",
+              "currency": "PLN",
+              "cardFee": 0.0,
+              "defaultTapFare": 19.0,
+              "dailyCap": 75.0,
+              "primaryColorHex": "0xFF1A237E",
+              "secondaryColorHex": "0xFF3949AB",
+              "nfcProtocol": "ISO 14443-4 / Wspólny Bilet QR",
+              "benefitsEn": "Integrated Wspólny Bilet rail pass for PKP Intercity, POLREGIO, KD, ŁKA, KM & KŚ",
+              "benefitsAr": "بطاقة السكك الحديدية البولندية الموحدة للقطارات السريعة والإقليمية",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CH",
+      "nameEn": "Switzerland",
+      "nameAr": "سويسرا",
+      "flag": "assets/images/flags/ch.svg",
+      "regions": [
+        {
+          "id": "CH_Switzerland",
+          "nameEn": "Switzerland (Nationwide)",
+          "nameAr": "سويسرا (على مستوى الدولة)",
+          "subtitleEn": "Trains, Trams, Buses, Boats & Cable Cars (~{} MB)",
+          "subtitleAr": "قطارات، ترام، حافلات، قوارب وتلفريك (~ {} ميجابايت)",
+          "countryCode": "CH",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/CH/ch_switzerland_gtfs.db",
+          "estimatedSizeMb": 400,
+          "isDefaultSelected": true,
+          "icon": "train_rounded",
+          "bounds": {
+            "longitudeWest": 5.95,
+            "longitudeEast": 10.5,
+            "latitudeSouth": 45.81,
+            "latitudeNorth": 47.81
+          },
+          "attribution": [
+            {
+              "providerName": "opentransportdata.swiss (SKI)",
+              "descriptionEn": "Official Swiss national public transport timetable (GTFS) published by the Open Data Platform Mobility Switzerland on behalf of System Tasks Customer Information (SKI).",
+              "descriptionAr": "جدول مواعيد النقل العام الوطني الرسمي في سويسرا (GTFS) المنشور عبر منصة البيانات المفتوحة للتنقل في سويسرا نيابةً عن مهام نظام معلومات العملاء (SKI).",
+              "url": "https://data.opentransportdata.swiss/en/dataset/timetable-2026-gtfs2020"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/switzerland-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "CH_Switzerland_SKI",
+                "pipelineType": "download",
+                "apiKeyVar": "OPEN_TRANSPORT_SWISS_TOKEN",
+                "authType": "bearer",
+                "headers": {
+                  "User-Agent": "MultiTransit-App/1.0"
+                },
+                "staticGtfs": "https://data.opentransportdata.swiss/en/dataset/timetable-2026-gtfs2020/permalink",
+                "sourceUrl": "https://data.opentransportdata.swiss/en/dataset/timetable-2026-gtfs2020",
+                "gtfsRtTripUpdates": "https://api.opentransportdata.swiss/la/gtfs-rt",
+                "gtfsRtVehiclePositions": "",
+                "gtfsDirName": "",
+                "addVirtualStops": false
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "mobile_qr",
+              "nfc_card",
+              "agency_portal"
+            ],
+            "officialAppName": "SBB Mobile / SwissPass",
+            "officialPortalUrl": "https://www.sbb.ch",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "ch_swisspass_half_fare",
+              "nameEn": "Half Fare Travelcard (SwissPass)",
+              "nameAr": "بطاقة نصف الأجرة (سويس باس)",
+              "tier": "subscription",
+              "issuer": "Alliance SwissPass / SBB",
+              "currency": "CHF",
+              "cardFee": 190.0,
+              "defaultTapFare": 2.3,
+              "dailyCap": 52.0,
+              "primaryColorHex": "0xFFEB0000",
+              "secondaryColorHex": "0xFFA20013",
+              "nfcProtocol": "ISO 14443-A (SwissPass RFID / MIFARE DESFire)",
+              "benefitsEn": "50% off single tickets & day passes on SBB trains, trams, buses, boats & most cable cars nationwide",
+              "benefitsAr": "خصم ٥٠٪ على التذاكر الفردية واليومية في القطارات والترام والحافلات والقوارب ومعظم التلفريك في سويسرا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            },
+            {
+              "code": "ch_swisspass_ga",
+              "nameEn": "GA Travelcard (SwissPass)",
+              "nameAr": "بطاقة السفر العامة GA (سويس باس)",
+              "tier": "gold",
+              "issuer": "Alliance SwissPass / SBB",
+              "currency": "CHF",
+              "cardFee": 3995.0,
+              "defaultTapFare": 0.0,
+              "dailyCap": 0.0,
+              "primaryColorHex": "0xFF2D327D",
+              "secondaryColorHex": "0xFF4A4F9C",
+              "nfcProtocol": "ISO 14443-A (SwissPass RFID / MIFARE DESFire)",
+              "benefitsEn": "Unlimited travel on almost all Swiss trains, trams, buses & boats for 12 months",
+              "benefitsAr": "سفر غير محدود لمدة ١٢ شهراً في معظم القطارات والترام والحافلات والقوارب في سويسرا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GB",
+      "nameEn": "United Kingdom",
+      "nameAr": "المملكة المتحدة",
+      "flag": "assets/images/flags/gb.svg",
+      "regions": [
+        {
+          "id": "GB_EastAnglia",
+          "nameEn": "East Anglia",
+          "nameAr": "إيست أنغليا (كامبريدج ونورويتش)",
+          "subtitleEn": "Buses, Cambridgeshire Guided Busway (~{} MB)",
+          "subtitleAr": "حافلات ومسار الحافلات الموجه في كامبريدج (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_east_anglia_gtfs.db",
+          "estimatedSizeMb": 55,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": -0.75,
+            "longitudeEast": 1.8,
+            "latitudeSouth": 51.85,
+            "latitudeNorth": 53.05
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS)",
+              "descriptionEn": "East Anglia regional bus network data via BODS.",
+              "descriptionAr": "بيانات شبكة حافلات إيست أنغليا عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_EastAnglia_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/east_anglia/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-0.75,51.85,1.80,53.05",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-0.75,51.85,1.80,53.05",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "Stagecoach Bus / Whippet",
+            "officialPortalUrl": "https://www.stagecoachbus.com",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_east_anglia_contactless",
+              "nameEn": "East Anglia Tap On Tap Off",
+              "nameAr": "الدفع اللاتلامسي لإيست أنغليا",
+              "tier": "standard",
+              "issuer": "Stagecoach East / Regional Bus Operators",
+              "currency": "GBP",
+              "cardFee": 0.0,
+              "defaultTapFare": 3.0,
+              "dailyCap": 6.8,
+              "primaryColorHex": "0xFF003865",
+              "secondaryColorHex": "0xFF001F38",
+              "nfcProtocol": "EMV Contactless (Visa / Mastercard)",
+              "benefitsEn": "Tap On, Tap Off contactless with automated DayRider cap on Cambridge Busway and regional buses",
+              "benefitsAr": "دفع لاتلامسي مع سقف يومي تلقائي على مسار كامبريدج وحافلات إيست أنغليا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_EastMidlands",
+          "nameEn": "East Midlands",
+          "nameAr": "إيست ميدلاندز (نوتنغهام وليستر وديربي)",
+          "subtitleEn": "Buses, NET Nottingham Tram (~{} MB)",
+          "subtitleAr": "حافلات وترام نوتنغهام NET (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_east_midlands_gtfs.db",
+          "estimatedSizeMb": 55,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": -1.95,
+            "longitudeEast": 0.4,
+            "latitudeSouth": 52.4,
+            "latitudeNorth": 53.55
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS)",
+              "descriptionEn": "East Midlands regional bus and tram data via BODS.",
+              "descriptionAr": "بيانات حافلات وترام منطقة إيست ميدلاندز عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_EastMidlands_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/east_midlands/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-1.95,52.40,0.40,53.55",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-1.95,52.40,0.40,53.55",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "Robin Hood Network / NCTX Buses",
+            "officialPortalUrl": "https://robinhoodnetwork.co.uk",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_robin_hood_card",
+              "nameEn": "Robin Hood Card",
+              "nameAr": "بطاقة روبن هود",
+              "tier": "standard",
+              "issuer": "Robin Hood Network",
+              "currency": "GBP",
+              "cardFee": 2.0,
+              "defaultTapFare": 3.0,
+              "dailyCap": 5.7,
+              "primaryColorHex": "0xFF006838",
+              "secondaryColorHex": "0xFF004424",
+              "nfcProtocol": "ISO 14443-A (MIFARE DESFire)",
+              "benefitsEn": "Multi-operator smartcard with daily capping on buses and NET tram in Greater Nottingham",
+              "benefitsAr": "بطاقة ذكية موحدة مع تطبيق الحد الأقصى اليومي للحافلات وترام NET في نوتنغهام الكبرى",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_London",
+          "nameEn": "London",
+          "nameAr": "لندن",
+          "subtitleEn": "Buses, Tube, Elizabeth line, Overground (~{} MB)",
+          "subtitleAr": "حافلات، مترو الأنفاق، خط إليزابيث، قطارات لندن (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_london_gtfs.db",
+          "estimatedSizeMb": 95,
+          "isDefaultSelected": false,
+          "icon": "subway_rounded",
+          "bounds": {
+            "longitudeWest": -0.51,
+            "longitudeEast": 0.33,
+            "latitudeSouth": 51.28,
+            "latitudeNorth": 51.69
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS) & TfL",
+              "descriptionEn": "Official timetable and live vehicle data from BODS and Transport for London.",
+              "descriptionAr": "بيانات المواعيد والتتبع الحي الرسمية عبر خدمة بيانات الحافلات المفتوحة وهيئة النقل في لندن.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_London_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/london/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-0.51,51.28,0.33,51.69",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-0.51,51.28,0.33,51.69",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "TfL Oyster and contactless",
+            "officialPortalUrl": "https://oyster.tfl.gov.uk",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_london_oyster",
+              "nameEn": "Oyster Card",
+              "nameAr": "بطاقة أويستر",
+              "tier": "standard",
+              "issuer": "Transport for London (TfL)",
+              "currency": "GBP",
+              "cardFee": 7.0,
+              "defaultTapFare": 1.75,
+              "dailyCap": 5.25,
+              "primaryColorHex": "0xFF0019A8",
+              "secondaryColorHex": "0xFF0055B8",
+              "nfcProtocol": "ISO 14443-A (MIFARE DESFire)",
+              "benefitsEn": "Pay as you go contactless travel across London buses, Tube, Elizabeth line, and Overground with 1-hour Hopper transfers",
+              "benefitsAr": "بطاقة ذكية للدفع أولاً بأول لشبكة قطارات وحافلات لندن مع إمكانية التحويل المجاني خلال ساعة",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_NorthEast",
+          "nameEn": "North East",
+          "nameAr": "شمال شرق إنجلترا (نيوكاسل وسندرلاند)",
+          "subtitleEn": "Tyne and Wear Metro, Regional Buses (~{} MB)",
+          "subtitleAr": "مترو تاين آند وير، حافلات المنطقة (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_north_east_gtfs.db",
+          "estimatedSizeMb": 50,
+          "isDefaultSelected": false,
+          "icon": "subway_rounded",
+          "bounds": {
+            "longitudeWest": -2.45,
+            "longitudeEast": -1.15,
+            "latitudeSouth": 54.45,
+            "latitudeNorth": 55.85
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS) / Nexus",
+              "descriptionEn": "North East bus & Tyne and Wear Metro data via BODS.",
+              "descriptionAr": "بيانات حافلات ومترو شمال شرق إنجلترا عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_NorthEast_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/north_east/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-2.45,54.45,-1.15,55.85",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-2.45,54.45,-1.15,55.85",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "Pop / Nexus",
+            "officialPortalUrl": "https://www.nexus.org.uk/pop",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_pop_card",
+              "nameEn": "Pop Card",
+              "nameAr": "بطاقة بوب",
+              "tier": "standard",
+              "issuer": "Nexus (Tyne and Wear)",
+              "currency": "GBP",
+              "cardFee": 0.0,
+              "defaultTapFare": 2.5,
+              "dailyCap": 5.0,
+              "primaryColorHex": "0xFF7F2B7B",
+              "secondaryColorHex": "0xFF591C56",
+              "nfcProtocol": "ISO 14443-A (MIFARE DESFire)",
+              "benefitsEn": "Pay as you go smartcard with £5.00 all-zone daily cap on Tyne and Wear Metro and buses",
+              "benefitsAr": "بطاقة ذكية للدفع أولاً بأول بسقف ٥ جنيهات يومياً لجميع المناطق على مترو وحافلات تاين آند وير",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_NorthWest",
+          "nameEn": "North West",
+          "nameAr": "شمال غرب إنجلترا (مانشستر وليفربول)",
+          "subtitleEn": "Bee Network Buses, Metrolink Tram, Merseyrail (~{} MB)",
+          "subtitleAr": "شبكة بي للحافلات، ترام مترولينك، قطارات ميرسي ريل (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_north_west_gtfs.db",
+          "estimatedSizeMb": 85,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": -3.3,
+            "longitudeEast": -1.95,
+            "latitudeSouth": 52.95,
+            "latitudeNorth": 54.3
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS) / TfGM",
+              "descriptionEn": "North West England bus & light rail timetable data via BODS.",
+              "descriptionAr": "بيانات حافلات وترام شمال غرب إنجلترا عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_NorthWest_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/north_west/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-3.30,52.95,-1.95,54.30",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-3.30,52.95,-1.95,54.30",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "Bee Network / Merseytravel",
+            "officialPortalUrl": "https://tfgm.com",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_bee_card",
+              "nameEn": "Bee Card / Our Pass",
+              "nameAr": "بطاقة شبكة بي",
+              "tier": "standard",
+              "issuer": "Transport for Greater Manchester (TfGM)",
+              "currency": "GBP",
+              "cardFee": 0.0,
+              "defaultTapFare": 2.0,
+              "dailyCap": 5.0,
+              "primaryColorHex": "0xFFFFCC00",
+              "secondaryColorHex": "0xFF1A1A1A",
+              "nfcProtocol": "ISO 14443-A (MIFARE DESFire)",
+              "benefitsEn": "Integrated tap-in tap-out travel with £2 single cap and £5 daily bus cap across Greater Manchester",
+              "benefitsAr": "تنقل موحد بسقف ٢ جنيه للرحلة و٥ جنيهات يومياً على شبكة حافلات وترام مانشستر الكبرى",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_Scotland",
+          "nameEn": "Scotland",
+          "nameAr": "اسكتلندا (غلاسكو، إدنبرة، أبردين)",
+          "subtitleEn": "Lothian Buses, Glasgow Subway (~{} MB)",
+          "subtitleAr": "حافلات لوثيان، مترو غلاسكو (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_scotland_gtfs.db",
+          "estimatedSizeMb": 75,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": -7.7,
+            "longitudeEast": -1.7,
+            "latitudeSouth": 54.6,
+            "latitudeNorth": 58.7
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS) / Traveline Scotland",
+              "descriptionEn": "Scotland bus network data via BODS.",
+              "descriptionAr": "بيانات حافلات اسكتلندا عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_Scotland_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/scotland/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-7.70,54.60,-1.70,58.70",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-7.70,54.60,-1.70,58.70",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "Lothian Buses / SPT Subway",
+            "officialPortalUrl": "https://www.lothianbuses.com",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_scotland_contactless",
+              "nameEn": "TapTapCap / Ridacard",
+              "nameAr": "تاب-تاب-كاب / ريداكارد",
+              "tier": "standard",
+              "issuer": "Lothian Buses / Edinburgh Trams / SPT",
+              "currency": "GBP",
+              "cardFee": 0.0,
+              "defaultTapFare": 2.4,
+              "dailyCap": 5.7,
+              "primaryColorHex": "0xFF781214",
+              "secondaryColorHex": "0xFF4A0B0C",
+              "nfcProtocol": "EMV Contactless / ISO 14443-A (MIFARE DESFire)",
+              "benefitsEn": "TapTapCap automated daily cap at £5.70 across Edinburgh buses & trams; Glasgow Subway smartcard",
+              "benefitsAr": "سقف يومي تلقائي بقيمة ٥.٧٠ جنيه للدفع اللاتلامسي على حافلات وترام إدنبرة ومترو غلاسكو",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_SouthEast",
+          "nameEn": "South East",
+          "nameAr": "جنوب شرق إنجلترا (برايتون، أكسفورد، ساوثهامبتون)",
+          "subtitleEn": "Regional Buses, Coastal Routes (~{} MB)",
+          "subtitleAr": "حافلات إقليمية وخطوط ساحلية (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_south_east_gtfs.db",
+          "estimatedSizeMb": 80,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": -1.95,
+            "longitudeEast": 1.45,
+            "latitudeSouth": 50.55,
+            "latitudeNorth": 52.15
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS)",
+              "descriptionEn": "South East regional bus schedules via BODS.",
+              "descriptionAr": "بيانات حافلات منطقة جنوب شرق إنجلترا عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_SouthEast_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/south_east/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-1.95,50.55,1.45,52.15",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-1.95,50.55,1.45,52.15",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt",
+            "freenow"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "Brighton & Hove Buses / The Key",
+            "officialPortalUrl": "https://www.buses.co.uk",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_southeast_contactless",
+              "nameEn": "South East Tap On Tap Off / The Key",
+              "nameAr": "الدفع اللاتلامسي لجنوب شرق إنجلترا / ذا كي",
+              "tier": "standard",
+              "issuer": "Go-Ahead Group / Brighton & Hove Buses",
+              "currency": "GBP",
+              "cardFee": 0.0,
+              "defaultTapFare": 3.0,
+              "dailyCap": 6.8,
+              "primaryColorHex": "0xFFE31B23",
+              "secondaryColorHex": "0xFF9E0B0F",
+              "nfcProtocol": "EMV Contactless (Visa / Mastercard)",
+              "benefitsEn": "Tap On, Tap Off contactless with automated daily capping across Brighton, Hove, Oxford & South Coast",
+              "benefitsAr": "دفع لاتلامسي مع سقف يومي تلقائي للحافلات في برايتون وأكسفورد والساحل الجنوبي",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_SouthWest",
+          "nameEn": "South West",
+          "nameAr": "جنوب غرب إنجلترا (بريستول، باث، بليموث)",
+          "subtitleEn": "MetroBus, Regional Buses (~{} MB)",
+          "subtitleAr": "حافلات متروباص والحافلات الإقليمية (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_south_west_gtfs.db",
+          "estimatedSizeMb": 60,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": -5.75,
+            "longitudeEast": -1.75,
+            "latitudeSouth": 49.95,
+            "latitudeNorth": 52.15
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS)",
+              "descriptionEn": "South West regional bus schedule & tracking via BODS.",
+              "descriptionAr": "بيانات حافلات منطقة جنوب غرب إنجلترا عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_SouthWest_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/south_west/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-5.75,49.95,-1.75,52.15",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-5.75,49.95,-1.75,52.15",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "First Bus / Travelwest",
+            "officialPortalUrl": "https://travelwest.info",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_travelwest_contactless",
+              "nameEn": "Travelwest / First Bus Contactless",
+              "nameAr": "الدفع اللاتلامسي ترافيل وست",
+              "tier": "standard",
+              "issuer": "West of England Combined Authority / First Bus",
+              "currency": "GBP",
+              "cardFee": 0.0,
+              "defaultTapFare": 3.0,
+              "dailyCap": 6.8,
+              "primaryColorHex": "0xFF0072CE",
+              "secondaryColorHex": "0xFF004F8C",
+              "nfcProtocol": "EMV Contactless (Visa / Mastercard)",
+              "benefitsEn": "Tap On, Tap Off contactless with automated £6.80 daily cap across Bristol and West of England buses",
+              "benefitsAr": "دفع لاتلامسي مع سقف يومي تلقائي بقيمة ٦.٨٠ جنيه على حافلات بريستول وغرب إنجلترا",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_Wales",
+          "nameEn": "Wales",
+          "nameAr": "ويلز (كارديف وسوانزي)",
+          "subtitleEn": "TfW Buses, Bws Caerdydd (~{} MB)",
+          "subtitleAr": "حافلات كارديف وشبكة حافلات ويلز (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_wales_gtfs.db",
+          "estimatedSizeMb": 50,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": -5.4,
+            "longitudeEast": -2.6,
+            "latitudeSouth": 51.3,
+            "latitudeNorth": 53.5
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS) / TfW",
+              "descriptionEn": "Wales public bus timetable data via BODS.",
+              "descriptionAr": "بيانات حافلات ويلز عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_Wales_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/wales/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-5.40,51.30,-2.60,53.50",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-5.40,51.30,-2.60,53.50",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "Cardiff Bus / Transport for Wales (TfW)",
+            "officialPortalUrl": "https://www.cardiffbus.com",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_wales_contactless",
+              "nameEn": "Cardiff & Wales Contactless (Tap On, Tap Off)",
+              "nameAr": "الدفع اللاتلامسي لحافلات كارديف وويلز",
+              "tier": "standard",
+              "issuer": "Cardiff Bus / Transport for Wales (TfW)",
+              "currency": "GBP",
+              "cardFee": 0.0,
+              "defaultTapFare": 2.6,
+              "dailyCap": 5.2,
+              "primaryColorHex": "0xFF007A3D",
+              "secondaryColorHex": "0xFF005228",
+              "nfcProtocol": "EMV Contactless (Visa / Mastercard)",
+              "benefitsEn": "Tap On, Tap Off contactless with £5.20 Day-to-Go cap across Cardiff and South Wales bus services",
+              "benefitsAr": "دفع لاتلامسي مباشر مع سقف يومي بقيمة ٥.٢٠ جنيه للرحلات غير المحدودة في كارديف وجنوب ويلز",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_WestMidlands",
+          "nameEn": "West Midlands",
+          "nameAr": "وست ميدلاندز (برمنغهام وكوفنتري)",
+          "subtitleEn": "Buses, West Midlands Metro (~{} MB)",
+          "subtitleAr": "حافلات وترام وست ميدلاندز (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_west_midlands_gtfs.db",
+          "estimatedSizeMb": 65,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": -2.25,
+            "longitudeEast": -1.45,
+            "latitudeSouth": 52.32,
+            "latitudeNorth": 52.68
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS) / TfWM",
+              "descriptionEn": "West Midlands timetable & tracking data from BODS.",
+              "descriptionAr": "بيانات الجداول والتتبع الحي لمنطقة وست ميدلاندز عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_WestMidlands_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/west_midlands/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-2.25,52.32,-1.45,52.68",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-2.25,52.32,-1.45,52.68",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "Swift / TfWM",
+            "officialPortalUrl": "https://www.tfwm.org.uk/swift-and-tickets/",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_swift_card",
+              "nameEn": "Swift Card",
+              "nameAr": "بطاقة سويفت",
+              "tier": "standard",
+              "issuer": "Transport for West Midlands (TfWM)",
+              "currency": "GBP",
+              "cardFee": 0.0,
+              "defaultTapFare": 2.8,
+              "dailyCap": 5.2,
+              "primaryColorHex": "0xFF00A3E0",
+              "secondaryColorHex": "0xFF0077A8",
+              "nfcProtocol": "ISO 14443-A (MIFARE DESFire)",
+              "benefitsEn": "Swift Go automated daily capping across West Midlands buses and Metro trams",
+              "benefitsAr": "بطاقة سويفت للدفع والتطبيق التلقائي للحد الأقصى اليومي على حافلات وترام وست ميدلاندز",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
+          ]
+        },
+        {
+          "id": "GB_Yorkshire",
+          "nameEn": "Yorkshire",
+          "nameAr": "يوركشاير (ليدز وشيفيلد)",
+          "subtitleEn": "Buses, Sheffield Supertram (~{} MB)",
+          "subtitleAr": "حافلات وترام شيفيلد سوبرترام (~ {} ميجابايت)",
+          "countryCode": "GB",
+          "version": "1.0.0",
+          "gtfsDbPath": "assets/db/GB/gb_yorkshire_gtfs.db",
+          "estimatedSizeMb": 75,
+          "isDefaultSelected": false,
+          "icon": "directions_bus_rounded",
+          "bounds": {
+            "longitudeWest": -2.2,
+            "longitudeEast": 0.25,
+            "latitudeSouth": 53.25,
+            "latitudeNorth": 54.55
+          },
+          "attribution": [
+            {
+              "providerName": "Department for Transport (BODS)",
+              "descriptionEn": "Yorkshire and the Humber regional bus data from BODS.",
+              "descriptionAr": "بيانات حافلات وترام منطقة يوركشاير عبر منصة BODS.",
+              "url": "https://data.bus-data.dft.gov.uk/"
+            }
+          ],
+          "dataSources": {
+            "osmUrl": "https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+            "feeds": [
+              {
+                "id": "GB_Yorkshire_Bus",
+                "pipelineType": "download",
+                "apiKeyVar": "BODS_API_KEY",
+                "authType": "query_param",
+                "authParam": "api_key",
+                "staticGtfs": "https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/yorkshire/",
+                "sourceUrl": "https://data.bus-data.dft.gov.uk/timetable/download/",
+                "gtfsRtTripUpdates": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-2.20,53.25,0.25,54.55",
+                "gtfsRtVehiclePositions": "https://data.bus-data.dft.gov.uk/api/v1/gtfsrtdatafeed/?api_key={agencyKey}&boundingBox=-2.20,53.25,0.25,54.55",
+                "gtfsDirName": "",
+                "addVirtualStops": true
+              }
+            ]
+          },
+          "isSupportRT": true,
+          "supportedRideProviders": [
+            "uber",
+            "bolt"
+          ],
+          "paymentConfig": {
+            "supportedMethods": [
+              "open_loop_emv",
+              "nfc_card",
+              "agency_portal",
+              "mobile_qr"
+            ],
+            "officialAppName": "MCard Mobile / TravelMaster",
+            "officialPortalUrl": "https://www.m-card.co.uk",
+            "supportsDirectApi": false,
+            "supportsNfcAutoBalance": false
+          },
+          "transitCards": [
+            {
+              "code": "gb_mcard",
+              "nameEn": "MCard",
+              "nameAr": "بطاقة إم كارد",
+              "tier": "standard",
+              "issuer": "West Yorkshire Combined Authority",
+              "currency": "GBP",
+              "cardFee": 2.0,
+              "defaultTapFare": 2.5,
+              "dailyCap": 6.0,
+              "primaryColorHex": "0xFFE4002B",
+              "secondaryColorHex": "0xFFB00020",
+              "nfcProtocol": "ISO 14443-A (MIFARE DESFire)",
+              "benefitsEn": "Mayor's Fare capped at £2.50 single and £6.00 daily on all buses across West Yorkshire",
+              "benefitsAr": "تنقل موحد بسقف ٢.٥ جنيه للرحلة و٦ جنيهات يومياً على جميع حافلات غرب يوركشاير",
+              "supportsDirectApi": false,
+              "supportsNfcAutoBalance": false
+            }
           ]
         }
       ]

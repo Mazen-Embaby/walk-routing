@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 import { getStorage } from "firebase-admin/storage";
 import { ensureFirebaseAdmin } from "@/lib/firebase";
+import { getCatalogMap } from "../config";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -154,24 +155,10 @@ async function handlePatchRequest(request: Request) {
 
     // 3. Resolve the patch CDN URL from GTFS_CATALOG
     //    The patch URL follows the convention: patches/{patchFrom}_to_{version}.sql
-    const catalogRaw = process.env.GTFS_CATALOG || "";
-    if (!catalogRaw) {
+    const catalog = getCatalogMap();
+    if (!catalog || Object.keys(catalog).length === 0) {
       return NextResponse.json(
         { error: "GTFS_CATALOG not configured" },
-        { status: 500 }
-      );
-    }
-
-    let catalog: any;
-    try {
-      let jsonStr = catalogRaw.trim();
-      if (jsonStr.startsWith("ey") || jsonStr.startsWith("ew")) {
-        jsonStr = Buffer.from(jsonStr, "base64").toString("utf-8");
-      }
-      catalog = JSON.parse(jsonStr);
-    } catch {
-      return NextResponse.json(
-        { error: "Failed to parse GTFS_CATALOG" },
         { status: 500 }
       );
     }

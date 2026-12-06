@@ -9,10 +9,10 @@ export async function GET(request: Request) {
 
   const country = regionsConfig.countries.find((r: any) => r.code === 'MY');
   const region = country?.regions.find((c: any) => c.id === 'MY_Rail') as any;
-  const feedUrl = region?.dataSources?.gtfsRtTripUpdates;
+  const feedUrl = region?.dataSources?.feeds?.[0]?.gtfsRtTripUpdates;
 
   if (!feedUrl || feedUrl === '') {
-    return NextResponse.json({ error: `No GTFS-RT Trip Updates feed found for region MY Rail` }, { status: 404 });
+    return NextResponse.json({ error: `No GTFS-RT Trip Updates feed found for region MY_Rail` }, { status: 404 });
   }
 
   try {
@@ -21,12 +21,11 @@ export async function GET(request: Request) {
     return NextResponse.json(data, {
       status: 200,
       headers: {
-        // Cache for 32s as requested for Malaysia API
         'Cache-Control': 'public, s-maxage=32, stale-while-revalidate=15',
       },
     });
   } catch (error) {
-    console.error('Error fetching MY Rail ETAs:', error);
+    console.error('Error fetching MY_Rail ETAs:', error);
     return NextResponse.json({ error: String(error) }, { status: 500 });
   }
 }
