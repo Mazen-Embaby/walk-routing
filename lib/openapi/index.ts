@@ -2,6 +2,7 @@ import { OpenApiSpec } from './types';
 import { commonSchemas } from './schemas/common.schemas';
 import { transitSchemas } from './schemas/transit.schemas';
 import { gtfsSchemas } from './schemas/gtfs.schemas';
+import { regionsSchemas } from './schemas/regions.schemas';
 import {
   routingSchemas,
   mobilitySchemas,
@@ -11,6 +12,7 @@ import {
 } from './schemas/other.schemas';
 import { transitPaths } from './paths/transit.paths';
 import { gtfsPaths } from './paths/gtfs.paths';
+import { regionsPaths } from './paths/regions.paths';
 import { routingPaths, mobilityPaths } from './paths/routing.paths';
 import { otherPaths } from './paths/other.paths';
 
@@ -126,6 +128,7 @@ export function getOpenApiSpec(): OpenApiSpec {
         ...commonSchemas,
         ...transitSchemas,
         ...gtfsSchemas,
+        ...regionsSchemas,
         ...routingSchemas,
         ...mobilitySchemas,
         ...searchSchemas,
@@ -136,6 +139,7 @@ export function getOpenApiSpec(): OpenApiSpec {
     paths: {
       ...transitPaths,
       ...gtfsPaths,
+      ...regionsPaths,
       ...routingPaths,
       ...mobilityPaths,
       ...otherPaths,
