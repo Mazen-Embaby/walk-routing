@@ -48,6 +48,14 @@ export const regionsPaths: Record<string, OpenApiPathItem> = {
         '304': {
           description: 'Catalog unchanged for the provided If-None-Match ETag',
         },
+        '400': {
+          description: 'Invalid query parameters',
+          content: {
+            'application/json': {
+              schema: { $ref: '#/components/schemas/ErrorResponse' },
+            },
+          },
+        },
         '404': {
           description: 'Requested country filter does not exist',
           content: {

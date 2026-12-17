@@ -1,12 +1,23 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { NextRequest } from 'next/server';
 import realRegionsConfig from '../../../config/regions.json';
 import {
   buildPublicRegionCatalog,
   clearRegionCatalogMemoForTests,
+  getCatalogMemo,
+  MAX_CATALOG_MEMO_ENTRIES,
   REGION_CATALOG_SCHEMA_VERSION,
   resolveRoutingBaseUrl,
   type RawRegionsConfig,
 } from '../../../lib/regions/publicRegionCatalog';
+import {
+  clearRegionsEnvCacheForTests,
+  getRawRegionsConfig,
+  resolvePublishedRegionMeta,
+  setRegionsConfigPathOverrideForTests,
+} from '../../../lib/regions/regionConfig';
 import { GET } from './route';
 
 let getRegionConfigOverride:
@@ -173,12 +184,16 @@ describe('Regions Catalog API (/api/regions & buildPublicRegionCatalog)', () => 
   beforeEach(() => {
     process.env = { ...originalEnv };
     getRegionConfigOverride = null;
+    clearRegionsEnvCacheForTests();
     clearRegionCatalogMemoForTests();
   });
 
   afterEach(() => {
+    jest.restoreAllMocks();
     process.env = originalEnv;
     getRegionConfigOverride = null;
+    setRegionsConfigPathOverrideForTests(undefined);
+    clearRegionsEnvCacheForTests();
     clearRegionCatalogMemoForTests();
   });
 
@@ -414,5 +429,176 @@ describe('Regions Catalog API (/api/regions & buildPublicRegionCatalog)', () => 
           r.routingBaseUrl === 'https://ae.walkjourney.com/routing/AE/api/v6',
       ),
     ).toBe(true);
+  });
+
+  it('reloads regions.json when file mtime changes and rotates ETag without server restart', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'regions-hot-reload-'));
+    const tmpConfigPath = path.join(tmpDir, 'regions.json');
+
+    try {
+      const initialCfg = buildFixtureRawConfig();
+      fs.writeFileSync(tmpConfigPath, JSON.stringify(initialCfg), 'utf-8');
+      setRegionsConfigPathOverrideForTests(tmpConfigPath);
+      getRegionConfigOverride = () => ({
+        sizeBytes: 100,
+        sha256: 'abc',
+        cdnUrl: 'https://cdn/test.db',
+      });
+
+      const firstRes = await GET(makeRequest('country=eg'));
+      expect(firstRes.status).toBe(200);
+      const firstBody = await firstRes.json();
+      const firstEtag = firstRes.headers.get('etag');
+      expect(firstBody.countries[0].regions.map((r: any) => r.id)).toEqual([
+        'EG_Cairo',
+        'EG_Override',
+      ]);
+
+      // Publish EG_Hidden on disk and bump mtime by +2s so statSync sees the change deterministically.
+      const updatedCfg = buildFixtureRawConfig();
+      updatedCfg.countries![0].regions![3].availability = 'public';
+      fs.writeFileSync(tmpConfigPath, JSON.stringify(updatedCfg), 'utf-8');
+      const bumpedTime = new Date(Date.now() + 2000);
+      fs.utimesSync(tmpConfigPath, bumpedTime, bumpedTime);
+
+      const secondRes = await GET(
+        makeRequest('country=eg', { 'if-none-match': firstEtag! }),
+      );
+      expect(secondRes.status).toBe(200);
+      const secondBody = await secondRes.json();
+      const secondEtag = secondRes.headers.get('etag');
+      expect(secondEtag).not.toBe(firstEtag);
+      expect(secondBody.countries[0].regions.map((r: any) => r.id)).toEqual([
+        'EG_Cairo',
+        'EG_Override',
+        'EG_Hidden',
+      ]);
+    } finally {
+      setRegionsConfigPathOverrideForTests(undefined);
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('exports only valid Next.js App Router route symbols (GET, runtime, dynamic)', async () => {
+    const routeModule = await import('./route');
+    expect(Object.keys(routeModule).sort()).toEqual([
+      'GET',
+      'dynamic',
+      'runtime',
+    ]);
+  });
+
+  it('uses bundled ESM config with zero disk syscalls on Vercel production and supports REGIONS_CONFIG env overrides', () => {
+    (process.env as Record<string, string | undefined>).VERCEL = '1';
+    (process.env as Record<string, string | undefined>).NODE_ENV = 'production';
+
+    const statSpy = jest.spyOn(fs, 'statSync');
+    const readSpy = jest.spyOn(fs, 'readFileSync');
+
+    const bundled = getRawRegionsConfig();
+    expect(bundled.countries?.length).toBeGreaterThan(0);
+    expect(statSpy).not.toHaveBeenCalled();
+    expect(readSpy).not.toHaveBeenCalled();
+
+    // Optional Base64 REGIONS_CONFIG env override works without touching disk
+    const envPayload: RawRegionsConfig = {
+      countries: [
+        {
+          code: 'AE',
+          nameEn: 'UAE',
+          nameAr: 'الإمارات',
+          flag: 'assets/images/flags/ae.svg',
+          regions: [],
+        },
+      ],
+    };
+    process.env.REGIONS_CONFIG = Buffer.from(
+      JSON.stringify(envPayload),
+      'utf-8',
+    ).toString('base64');
+    expect(getRawRegionsConfig()).toEqual(envPayload);
+
+    // Malformed REGIONS_CONFIG falls back safely to bundled config
+    const warns: string[] = [];
+    process.env.REGIONS_CONFIG = '{broken-json';
+    const fallback = getRawRegionsConfig({ onWarn: (m) => warns.push(m) });
+    expect(fallback.countries?.length).toBeGreaterThan(0);
+    expect(warns.some((w) => w.includes('REGIONS_CONFIG'))).toBe(true);
+    expect(statSpy).not.toHaveBeenCalled();
+    expect(readSpy).not.toHaveBeenCalled();
+  });
+
+  it('supports short GTFS_CATALOG slugs and filters out placeholder sha256 entries', () => {
+    const shortSlugResult = resolvePublishedRegionMeta('EG', 'eg_cairo', {
+      getRegionConfig: (_cc, region) =>
+        region === 'cairo' ? { sha256: 'e3b0c44298fc1c149afbf4c8996fb924' } : null,
+      getLatestVersion: (_cc, region) => (region === 'cairo' ? '422' : null),
+    });
+    expect(shortSlugResult).toEqual({
+      isPublished: true,
+      latestVersion: '422',
+    });
+
+    const placeholderResult = resolvePublishedRegionMeta('KE', 'ke_nairobi', {
+      getRegionConfig: () => ({ sha256: 'placeholder' }),
+      getLatestVersion: () => '1.0.0',
+    });
+    expect(placeholderResult).toEqual({
+      isPublished: false,
+      latestVersion: null,
+    });
+  });
+
+  it('handles RFC 9110 weak ETag and comma-separated If-None-Match headers behind Vercel Edge compression', async () => {
+    const first = await GET(makeRequest());
+    expect(first.status).toBe(200);
+    const etag = first.headers.get('etag')!;
+    expect(first.headers.get('cache-control')).toBe(
+      'private, no-cache, must-revalidate',
+    );
+    expect(first.headers.get('vary')).toBe('X-Regions-Preview-Key');
+
+    const weakRes = await GET(
+      makeRequest('', { 'if-none-match': `W/${etag}` }),
+    );
+    expect(weakRes.status).toBe(304);
+
+    const listRes = await GET(
+      makeRequest('', { 'if-none-match': `W/"stale123", W/${etag}` }),
+    );
+    expect(listRes.status).toBe(304);
+
+    const wildcardRes = await GET(makeRequest('', { 'if-none-match': '*' }));
+    expect(wildcardRes.status).toBe(304);
+
+    const mismatchRes = await GET(
+      makeRequest('', { 'if-none-match': 'W/"different"' }),
+    );
+    expect(mismatchRes.status).toBe(200);
+  });
+
+  it('validates country/ids query params (400) and bounds response memoization with LRU eviction', async () => {
+    const badCountry = await GET(makeRequest('country=1234'));
+    expect(badCountry.status).toBe(400);
+
+    const tooManyIds = Array.from({ length: 101 }, (_, i) => `eg_r${i}`).join(
+      ',',
+    );
+    const badIds = await GET(makeRequest(`ids=${tooManyIds}`));
+    expect(badIds.status).toBe(400);
+
+    const oversizedIds = 'a'.repeat(2049);
+    const oversizedRes = await GET(makeRequest(`ids=${oversizedIds}`));
+    expect(oversizedRes.status).toBe(400);
+
+    // Exercise > MAX_CATALOG_MEMO_ENTRIES distinct ?ids=... combinations and verify bounded LRU size
+    for (let i = 0; i < MAX_CATALOG_MEMO_ENTRIES + 12; i++) {
+      const res = await GET(makeRequest(`ids=eg_cairo_${i}`));
+      expect(res.status).toBe(200);
+    }
+
+    const { getCatalogMap } = await import('../gtfs/config');
+    const memo = getCatalogMemo(getRawRegionsConfig(), getCatalogMap());
+    expect(memo.size).toBe(MAX_CATALOG_MEMO_ENTRIES);
   });
 });

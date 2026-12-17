@@ -331,6 +331,8 @@ export function buildPublicRegionCatalog(
   };
 }
 
+export const MAX_CATALOG_MEMO_ENTRIES = 64;
+
 let catalogResponseMemo = new WeakMap<
   RawRegionsConfig,
   WeakMap<object, Map<string, PublicRegionCatalog>>
@@ -352,6 +354,65 @@ export function getCatalogMemo(
     byCatalogRef.set(resolvedRef, memo);
   }
   return memo;
+}
+
+export function getCachedCatalog(
+  rawConfig: RawRegionsConfig,
+  catalogRef: object | undefined,
+  key: string,
+): PublicRegionCatalog | undefined {
+  const memo = getCatalogMemo(rawConfig, catalogRef);
+  const hit = memo.get(key);
+  if (hit !== undefined) {
+    // Refresh recency for LRU eviction.
+    memo.delete(key);
+    memo.set(key, hit);
+  }
+  return hit;
+}
+
+export function setCachedCatalog(
+  rawConfig: RawRegionsConfig,
+  catalogRef: object | undefined,
+  key: string,
+  catalog: PublicRegionCatalog,
+): void {
+  const memo = getCatalogMemo(rawConfig, catalogRef);
+  if (memo.has(key)) {
+    memo.delete(key);
+  } else if (memo.size >= MAX_CATALOG_MEMO_ENTRIES) {
+    const oldestKey = memo.keys().next().value;
+    if (oldestKey !== undefined) {
+      memo.delete(oldestKey);
+    }
+  }
+  memo.set(key, catalog);
+}
+
+function stripWeakPrefix(etag: string): string {
+  const trimmed = etag.trim();
+  return trimmed.startsWith('W/') || trimmed.startsWith('w/')
+    ? trimmed.slice(2)
+    : trimmed;
+}
+
+/**
+ * RFC 9110 §13.1.2 weak ETag comparison supporting `*`, comma-separated
+ * entity-tags, and `W/` prefixes injected by Vercel Edge compression.
+ */
+export function matchesIfNoneMatch(
+  ifNoneMatchHeader: string | null | undefined,
+  currentEtag: string,
+): boolean {
+  if (!ifNoneMatchHeader) return false;
+  const trimmed = ifNoneMatchHeader.trim();
+  if (!trimmed) return false;
+  if (trimmed === '*') return true;
+
+  const target = stripWeakPrefix(currentEtag);
+  return trimmed
+    .split(',')
+    .some((candidate) => stripWeakPrefix(candidate) === target);
 }
 
 export function clearRegionCatalogMemoForTests(): void {
