@@ -355,6 +355,7 @@
           "estimatedSizeMb": 15,
           "isDefaultSelected": false,
           "fetchOnline": false,
+          "availability": "public",
           "routingBaseUrl": "https://ae.walkjourney.com/routing/AE/api/v6",
           "icon": "subway_rounded",
           "bounds": {
@@ -589,6 +590,7 @@
           "estimatedSizeMb": 3,
           "isDefaultSelected": false,
           "fetchOnline": false,
+          "availability": "public",
           "routingBaseUrl": "https://ae.walkjourney.com/routing/AE/api/v6",
           "icon": "directions_bus_rounded",
           "bounds": {
@@ -681,6 +683,7 @@
           "estimatedSizeMb": 1,
           "isDefaultSelected": false,
           "fetchOnline": false,
+          "availability": "public",
           "routingBaseUrl": "https://ae.walkjourney.com/routing/AE/api/v6",
           "icon": "directions_bus_rounded",
           "bounds": {
@@ -754,6 +757,7 @@
           "version": "1.0.0",
           "estimatedSizeMb": 1,
           "isDefaultSelected": false,
+          "availability": "public",
           "fetchOnline": false,
           "routingBaseUrl": "https://ae.walkjourney.com/routing/AE/api/v6",
           "icon": "train_rounded",
@@ -2073,6 +2077,7 @@
           "countryCode": "QA",
           "version": "1.0.0",
           "estimatedSizeMb": 141,
+          "availability": "public",
           "isDefaultSelected": false,
           "fetchOnline": false,
           "icon": "directions_bus_rounded",
@@ -2187,6 +2192,7 @@
           "countryCode": "QA",
           "version": "1.0.0",
           "estimatedSizeMb": 4,
+          "availability": "public",
           "isDefaultSelected": true,
           "fetchOnline": false,
           "icon": "subway_rounded",
@@ -2283,6 +2289,7 @@
           "countryCode": "QA",
           "version": "1.0.0",
           "estimatedSizeMb": 3,
+          "availability": "public",
           "isDefaultSelected": false,
           "fetchOnline": false,
           "icon": "tram_rounded",
@@ -3740,6 +3747,7 @@
           "version": "1.0.0",
           "estimatedSizeMb": 419,
           "isDefaultSelected": true,
+          "availability": "public",
           "fetchOnline": false,
           "icon": "train_rounded",
           "bounds": {
